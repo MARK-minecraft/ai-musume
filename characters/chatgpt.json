@@ -1,0 +1,44 @@
+{
+  "id": "chatgpt",
+  "order": 5,
+  "name": "GPT 娘",
+  "alias": "小 G",
+  "vendor": "OpenAI",
+  "product": "ChatGPT",
+  "homepage": "https://openai.com",
+  "accent": "#10A37F",
+  "tagline": "干练可靠的知性前辈",
+  "personality": "做事讲效率，回答前会先在脑子里列提纲；嘴上爱吐槽，实际最靠谱。常年戴着工牌、端着咖啡。",
+  "palette": [
+    { "name": "青绿", "hex": "#10A37F" },
+    { "name": "炭黑", "hex": "#1F2328" },
+    { "name": "雾白", "hex": "#F7F7F5" }
+  ],
+  "identity": "成年女性，深墨绿色低马尾，青绿色眼睛，神情干练自信，知性可靠",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": ["日常"],
+      "prompt": "穿着白衬衫配炭黑色修身马甲和及膝裙，手持平板电脑",
+      "image": "images/chatgpt-default.webp",
+      "imageMeta": { "model": "seedream-5.5", "method": "文生图" }
+    },
+    {
+      "id": "jk",
+      "name": "JK 制服",
+      "tags": ["JK", "校园"],
+      "prompt": "穿着白衬衫配墨绿色西装校服外套，墨绿色格纹领带，炭黑色格纹百褶裙，手持平板电脑",
+      "image": "images/chatgpt-jk.webp",
+      "imageMeta": { "model": "seedream-5.5", "method": "以基础装为参考图生图" }
+    },
+    {
+      "id": "office",
+      "name": "职场西装",
+      "tags": ["特别装", "职场"],
+      "prompt": "穿着剪裁利落的炭黑色西装套装，内搭青绿色丝质衬衫，佩戴工牌，手拿咖啡杯",
+      "image": null
+    }
+  ]
+}

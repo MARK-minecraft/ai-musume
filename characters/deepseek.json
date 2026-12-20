@@ -1,0 +1,44 @@
+{
+  "id": "deepseek",
+  "order": 2,
+  "name": "DeepSeek 娘",
+  "alias": "小鲸",
+  "vendor": "深度求索",
+  "product": "DeepSeek",
+  "homepage": "https://www.deepseek.com",
+  "accent": "#3B6EF5",
+  "tagline": "冷静聪慧的理科少女",
+  "personality": "逻辑缜密，喜欢把问题拆成一步步推导；被夸奖时会害羞地转移话题。桌上永远有三支不同颜色的笔。",
+  "palette": [
+    { "name": "深海蓝", "hex": "#1E4FD8" },
+    { "name": "浅天蓝", "hex": "#7FB6FF" },
+    { "name": "浪花白", "hex": "#F4F8FF" }
+  ],
+  "identity": "成年女性，深海蓝色及腰长直发，蓝色眼睛，头发别着白色小鲸鱼发夹，神情冷静聪慧",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": ["日常"],
+      "prompt": "穿着蓝白拼色连帽卫衣，手拿一本写满公式的笔记本和笔",
+      "image": "images/deepseek-default.webp",
+      "imageMeta": { "model": "seedream-5.5", "method": "文生图" }
+    },
+    {
+      "id": "jk",
+      "name": "JK 制服",
+      "tags": ["JK", "校园"],
+      "prompt": "穿着深蓝色水手服上衣，白色条纹领口，浅蓝色领巾，深蓝色百褶裙，手里拿着笔记本和笔",
+      "image": "images/deepseek-jk.webp",
+      "imageMeta": { "model": "seedream-5.5", "method": "以基础装为参考图生图" }
+    },
+    {
+      "id": "lab",
+      "name": "实验室白大褂",
+      "tags": ["特别装", "科研"],
+      "prompt": "穿着白色实验服白大褂，内搭浅蓝衬衫，脖子上挂着护目镜，手里托着一块发光的蓝色数据板",
+      "image": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ai-musume",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI娘图鉴 · 各家 AI 同人拟人设定集与可安装的离线图鉴",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_manifest.mjs",
+    "serve": "python -m http.server 5173"
+  },
+  "license": "MIT"
+}

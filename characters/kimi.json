@@ -1,0 +1,44 @@
+{
+  "id": "kimi",
+  "order": 4,
+  "name": "Kimi 娘",
+  "alias": "月见",
+  "vendor": "月之暗面",
+  "product": "Kimi",
+  "homepage": "https://www.moonshot.cn",
+  "accent": "#8B6CF6",
+  "tagline": "清冷安静的书卷少女",
+  "personality": "语速不快但句句在点，擅长啃完几百页的长文档后给出摘要；偏爱夜晚和月亮，说话偶尔带一点诗意。",
+  "palette": [
+    { "name": "月夜紫", "hex": "#6D4FD8" },
+    { "name": "银白", "hex": "#F3F0FF" },
+    { "name": "深空紫", "hex": "#2B1B5A" }
+  ],
+  "identity": "成年女性，银白色微卷长发及腰，淡紫色眼眸，鬓边别着新月形发簪，神情清冷安静",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": ["日常"],
+      "prompt": "穿着月白色衬衫和深紫色长裙，怀抱一本厚厚的书，安静微笑",
+      "image": "images/kimi-default.webp",
+      "imageMeta": { "model": "seedream-5.5", "method": "文生图" }
+    },
+    {
+      "id": "jk",
+      "name": "JK 制服",
+      "tags": ["JK", "校园"],
+      "prompt": "穿着月白色水手服上衣配深紫色领巾，深紫色百褶裙，怀抱一本厚书",
+      "image": "images/kimi-jk.webp",
+      "imageMeta": { "model": "seedream-5.5", "method": "以基础装为参考图生图" }
+    },
+    {
+      "id": "moon",
+      "name": "月夜礼服",
+      "tags": ["特别装", "礼服"],
+      "prompt": "穿着深紫色星空渐变晚礼服，披着半透明银色薄纱，站在洒满月光的露台上",
+      "image": null
+    }
+  ]
+}

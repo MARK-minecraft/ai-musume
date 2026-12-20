@@ -1,0 +1,37 @@
+{
+  "id": "example",
+  "order": 99,
+  "name": "Example 娘",
+  "alias": "小例",
+  "vendor": "Example 公司",
+  "product": "Example AI",
+  "homepage": "https://example.com",
+  "accent": "#5AB2FF",
+  "tagline": "一句话概括她的气质",
+  "personality": "两句话左右的性格设定：说话方式、爱好、小习惯。",
+  "palette": [
+    { "name": "主色", "hex": "#5AB2FF" },
+    { "name": "辅色", "hex": "#FFFFFF" },
+    { "name": "点缀色", "hex": "#1F3A5F" }
+  ],
+  "identity": "成年女性，发色与发型，瞳色，标志性发饰，整体气质（不要写衣服）",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": ["日常"],
+      "prompt": "只描述服装、道具、动作，例如：穿着蓝白拼色卫衣，手拿一杯热可可",
+      "image": null,
+      "imageMeta": null
+    },
+    {
+      "id": "jk",
+      "name": "JK 制服",
+      "tags": ["JK", "校园"],
+      "prompt": "描述这套 JK 制服的配色与款式，例如：穿着蓝白水手服上衣配深蓝领结和深蓝百褶裙",
+      "image": null,
+      "imageMeta": null
+    }
+  ]
+}

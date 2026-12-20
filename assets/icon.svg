@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AI娘图鉴图标">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d97757"/>
+      <stop offset="0.52" stop-color="#e88aa8"/>
+      <stop offset="1" stop-color="#8b6cf6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <text x="256" y="352" text-anchor="middle" font-size="270" font-weight="700"
+        font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" fill="#ffffff">娘</text>
+  <path d="M400 92l10 26 26 10-26 10-10 26-10-26-26-10 26-10z" fill="#ffffff" opacity="0.92"/>
+</svg>
