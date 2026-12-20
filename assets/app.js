@@ -1,5 +1,5 @@
 /* AI娘图鉴 · ai-musume — 零依赖前端逻辑 */
-const REPO_URL = 'https://github.com/your-name/ai-musume';
+const REPO_URL = 'https://github.com/MARK-minecraft/ai-musume';
 const FAV_KEY = 'aimusume:favs';
 const THEME_KEY = 'aimusume:theme';
 const ALL = '全部';
