@@ -4,7 +4,7 @@ import {
   normalizeTags, validateChanges, buildSubmission, buildIssueTitle, buildIssueBody, buildIssueUrl,
   parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit,
   validateNewCharacter, buildNewCharacterSubmission, buildNewCharacterIssueTitle, newCharacterToFile, diffNewCharacter
-} from './review-core.js?v=1.5.0';
+} from './review-core.js?v=1.5.1';
 
 const REPO = 'MARK-minecraft/ai-musume';
 const REPO_URL = `https://github.com/${REPO}`;
@@ -184,6 +184,93 @@ function renderHeroStats() {
     btnNew.disabled = full;
     btnNew.textContent = full ? `已满 ${lim.max} 位` : '＋ 新增角色';
   }
+}
+
+/* ------------------------------ 首页随机三张立绘翻牌 ------------------------------ */
+
+const heroFan = { current: [], busy: false };
+
+function heroImageGroups() {
+  const groups = new Map();
+  for (const { c, v } of items) {
+    if (!v.image) continue;
+    if (!groups.has(c.id)) groups.set(c.id, { c, vs: [] });
+    groups.get(c.id).vs.push(v);
+  }
+  return [...groups.values()];
+}
+
+function pickHeroFans(exclude = []) {
+  const groups = heroImageGroups();
+  const excludeKeys = new Set(exclude.map(x => x.v.key));
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const shuffled = [...groups].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, 3).map(g => {
+      const fresh = g.vs.filter(v => !excludeKeys.has(v.key));
+      const pool = fresh.length ? fresh : g.vs;
+      return { c: g.c, v: pool[Math.floor(Math.random() * pool.length)] };
+    });
+    const same = picked.length === exclude.length &&
+      picked.every((p, i) => p.v.key === exclude[i].v.key);
+    if (!same) return picked;
+  }
+  return [...groups].slice(0, 3).map(g => ({ c: g.c, v: g.vs[0] }));
+}
+
+function heroFaceHTML({ c, v }) {
+  const focus = esc(v.imageMeta?.focus || '50% 50%');
+  return `<img src="./${esc(v.image)}" alt="${esc(c.name)} ${esc(v.name)}" draggable="false" style="object-position:${focus}">
+    <span class="fan-label"><b>${esc(c.name)}</b><small>${esc(v.name)}</small></span>`;
+}
+
+function initHeroFan() {
+  const cards = [...document.querySelectorAll('#hero-art .fan')];
+  if (!cards.length) return;
+  const picked = pickHeroFans();
+  heroFan.current = picked;
+  cards.forEach((el, i) => {
+    if (!picked[i]) { el.hidden = true; return; }
+    el.style.setProperty('--accent', picked[i].c.accent || '#d97757');
+    el.querySelector('.fan-front').innerHTML = heroFaceHTML(picked[i]);
+    el.addEventListener('click', flipHeroFans);
+  });
+}
+
+function flipHeroFans() {
+  if (heroFan.busy) return;
+  const cards = [...document.querySelectorAll('#hero-art .fan')].filter(el => !el.hidden);
+  if (cards.length < 3) return;
+  const next = pickHeroFans(heroFan.current);
+  if (next.length < 3) return;
+  heroFan.busy = true;
+
+  cards.forEach((el, i) => {
+    el.style.setProperty('--accent', next[i].c.accent || '#d97757');
+    el.querySelector('.fan-back').innerHTML = heroFaceHTML(next[i]);
+    el.style.setProperty('--flip-delay', `${i * 90}ms`);
+    el.classList.remove('no-flip');
+  });
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    cards.forEach(el => el.classList.add('is-flipping'));
+  }));
+
+  const wait = 600 + 180 + 90;
+  setTimeout(() => {
+    cards.forEach((el, i) => {
+      el.querySelector('.fan-front').innerHTML = heroFaceHTML(next[i]);
+      el.classList.add('no-flip');
+      el.classList.remove('is-flipping');
+      el.style.removeProperty('--flip-delay');
+    });
+    void cards[0].offsetWidth;
+    requestAnimationFrame(() => {
+      cards.forEach(el => el.classList.remove('no-flip'));
+      heroFan.current = next;
+      heroFan.busy = false;
+      cards[0].focus({ preventScroll: true });
+    });
+  }, wait);
 }
 
 function renderChips() {
@@ -1294,6 +1381,7 @@ async function init() {
   renderHeroStats();
   renderChips();
   render();
+  initHeroFan();
 
   const key = keyFromHash();
   if (key) openDetail(key, { push: false });

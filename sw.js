@@ -1,13 +1,13 @@
 /* AI娘图鉴 Service Worker：代码网络优先、图片缓存优先，避免旧缓存导致页面功能失效 */
-const VERSION = 'v1.5.0';
+const VERSION = 'v1.5.1';
 const CACHE = `ai-musume-${VERSION}`;
 
 const CORE = [
   './',
   './index.html',
-  './assets/styles.css?v=1.5.0',
-  './assets/app.js?v=1.5.0',
-  './assets/review-core.js?v=1.5.0',
+  './assets/styles.css?v=1.5.1',
+  './assets/app.js?v=1.5.1',
+  './assets/review-core.js?v=1.5.1',
   './assets/icon.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',

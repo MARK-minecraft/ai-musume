@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./assets/styles.css?v=1.5.0">
+  <link rel="stylesheet" href="./assets/styles.css?v=1.5.1">
 </head>
 <body>
   <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -39,10 +39,17 @@
         <p class="lead">统一的提示词分层模板，加上一个能安装到桌面的离线图鉴：按厂商、服装、画风自由筛选，随时查看设定、一键复制完整提示词。</p>
         <div class="hero-stats" id="hero-stats"></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <figure class="fan fan-a" style="--accent:#8b6cf6"><span class="fan-glyph">K</span><figcaption class="fan-name">Kimi 娘</figcaption></figure>
-        <figure class="fan fan-b" style="--accent:#d97757"><span class="fan-glyph">C</span><figcaption class="fan-name">Claude 娘</figcaption></figure>
-        <figure class="fan fan-c" style="--accent:#7c6cf6"><span class="fan-glyph">G</span><figcaption class="fan-name">Gemini 娘</figcaption></figure>
+      <div class="hero-art" id="hero-art" aria-label="随机立绘卡片">
+        <button class="fan fan-a" type="button" data-fan="0" title="点一下翻牌换一组" aria-label="随机换一组立绘">
+          <span class="fan-inner"><span class="fan-face fan-front"></span><span class="fan-face fan-back"></span></span>
+        </button>
+        <button class="fan fan-b" type="button" data-fan="1" title="点一下翻牌换一组" aria-label="随机换一组立绘">
+          <span class="fan-inner"><span class="fan-face fan-front"></span><span class="fan-face fan-back"></span></span>
+        </button>
+        <button class="fan fan-c" type="button" data-fan="2" title="点一下翻牌换一组" aria-label="随机换一组立绘">
+          <span class="fan-inner"><span class="fan-face fan-front"></span><span class="fan-face fan-back"></span></span>
+        </button>
+        <span class="fan-hint" aria-hidden="true">点一下翻牌换一组 ↻</span>
       </div>
     </section>
 
@@ -200,6 +207,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="text-align:center;padding:2rem">请启用 JavaScript 以浏览图鉴。</p></noscript>
-  <script type="module" src="./assets/app.js?v=1.5.0"></script>
+  <script type="module" src="./assets/app.js?v=1.5.1"></script>
 </body>
 </html>
