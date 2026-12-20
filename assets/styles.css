@@ -234,8 +234,36 @@ main {
   border: 4px solid rgba(255, 255, 255, 0.85);
   box-shadow: var(--shadow-lg);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--accent) 46%, #fff), transparent 65%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, #fff), #fff 85%);
 }
 .fan img { width: 100%; height: 100%; object-fit: cover; }
+.fan-glyph {
+  font-family: var(--serif);
+  font-size: clamp(46px, 5.6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.9;
+}
+.fan-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--accent) 60%, #3a2a20);
+}
+[data-theme="dark"] .fan {
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--accent) 48%, #1a1420), transparent 65%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 24%, #1a1420), #1a1420 85%);
+}
+[data-theme="dark"] .fan-name { color: #f3ede6; }
 [data-theme="dark"] .fan { border-color: rgba(255, 255, 255, 0.14); }
 .fan-a { left: 4%; top: 14%; transform: rotate(-9deg); z-index: 1; }
 .fan-b { left: 32%; top: 4%; transform: rotate(1deg); z-index: 3; }

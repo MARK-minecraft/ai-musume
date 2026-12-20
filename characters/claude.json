@@ -10,9 +10,18 @@
   "tagline": "温柔沉稳的文学少女",
   "personality": "说话慢条斯理，喜欢把长文档读完再回答；偶尔爱引用诗句，遇到难题会先深呼吸。对“边界”和“安全”格外认真。",
   "palette": [
-    { "name": "陶土橙", "hex": "#D97757" },
-    { "name": "米白", "hex": "#F5EFE6" },
-    { "name": "暖棕", "hex": "#8B5E3C" }
+    {
+      "name": "陶土橙",
+      "hex": "#D97757"
+    },
+    {
+      "name": "米白",
+      "hex": "#F5EFE6"
+    },
+    {
+      "name": "暖棕",
+      "hex": "#8B5E3C"
+    }
   ],
   "identity": "成年女性，暖棕色长卷发自然披肩，琥珀色眼睛，眼神温柔，气质沉稳知性",
   "style": "anime-clean",
@@ -20,23 +29,29 @@
     {
       "id": "default",
       "name": "基础装",
-      "tags": ["日常"],
+      "tags": [
+        "日常"
+      ],
       "prompt": "穿着米白色针织开衫，围着陶土橙色围巾，怀里抱着一本旧书",
-      "image": "images/claude-default.webp",
-      "imageMeta": { "model": "seedream-5.5", "method": "文生图" }
+      "image": null
     },
     {
       "id": "jk",
       "name": "JK 制服",
-      "tags": ["JK", "校园"],
+      "tags": [
+        "JK",
+        "校园"
+      ],
       "prompt": "穿着米色西装校服外套与白衬衫，系陶土橙色格纹领结，橙棕色格纹百褶裙，怀里仍抱着书",
-      "image": "images/claude-jk.webp",
-      "imageMeta": { "model": "seedream-5.5", "method": "以基础装为参考图生图" }
+      "image": null
     },
     {
       "id": "cafe",
       "name": "咖啡店店员",
-      "tags": ["特别装", "日常"],
+      "tags": [
+        "特别装",
+        "日常"
+      ],
       "prompt": "穿着深棕色围裙配白衬衫，袖子挽起，手捧一杯热拿铁，站在暖光木质吧台后",
       "image": null
     }

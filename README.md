@@ -15,13 +15,6 @@
   <img src="./docs/preview-detail.jpg" alt="形象详情弹窗截图" width="82%">
 </p>
 
-<p align="center">
-  <img src="./images/claude-jk.webp" width="24%" alt="Claude 娘 JK 制服">
-  <img src="./images/deepseek-default.webp" width="24%" alt="DeepSeek 娘 基础装">
-  <img src="./images/kimi-default.webp" width="24%" alt="Kimi 娘 基础装">
-  <img src="./images/gemini-jk.webp" width="24%" alt="Gemini 娘 JK 制服">
-</p>
-
 ## 这是什么
 
 把散落在各家 AI 产品上的“拟人化想象”整理成一份可复现、可贡献、可浏览的设定集：
@@ -101,7 +94,7 @@ node scripts/test_review_core.mjs
 | GPT 娘 | 小 G | OpenAI | 青绿 · 炭黑 · 雾白 | 基础装 / JK 制服 / 职场西装 |
 | Gemini 娘 | 星野 | Google | 星紫 · 霞粉 · 天蓝 | 基础装 / JK 制服 / 星空礼服 |
 
-共 6 位角色、18 套形象，其中 12 套已有立绘（基础装 + JK 制服），其余 6 套保留提示词与占位卡片，欢迎按提示词生成后提交 PR。
+共 6 位角色、18 套形象，全部保留提示词与占位卡片（当前不包含任何立绘）。欢迎按提示词生成立绘后提交 PR，或通过站内“✎ 修改此形象”补充、修订提示词。
 
 ## 提示词怎么拼
 
@@ -134,7 +127,7 @@ ai-musume/
 │  ├─ styles.json             画风预设
 │  ├─ negative.txt            全局负面提示词
 │  └─ README.md               提示词规范
-├─ images/                    立绘（3:4 WebP）
+├─ images/                    立绘目录（当前为空，等待社区按提示词生成后提交）
 ├─ docs/                      README 用的截图与文档素材
 ├─ scripts/
 │  ├─ build_manifest.mjs      校验 + 上限检查 + 拼装 + 生成清单
@@ -156,7 +149,7 @@ ai-musume/
 
 - 本项目是**非官方同人作品**，与 Anthropic、深度求索、字节跳动、月之暗面、OpenAI、Google 等厂商没有任何关联或授权。
 - 角色均为原创设计的**成年人形象**，全年龄向；品牌名称与配色仅作联想灵感，不使用任何官方 Logo 或商标。
-- 立绘由 AI 生成（seedream-5.5），仅用于同人展示；如相关权利方有异议，请提 Issue，我们会尽快处理。
+- 本仓库当前不包含任何立绘；如后续社区按提示词提交立绘，仅用于同人展示，如相关权利方有异议，请提 Issue，我们会尽快处理。
 
 ## 许可
 

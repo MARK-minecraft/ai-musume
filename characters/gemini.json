@@ -10,9 +10,18 @@
   "tagline": "梦幻好奇的星空少女",
   "personality": "脑子里装满奇思妙想，喜欢同时抛出好几个方案再挑一个；对图像、星空和一切会发光的东西没有抵抗力。",
   "palette": [
-    { "name": "星紫", "hex": "#7C6CF6" },
-    { "name": "霞粉", "hex": "#F49AC1" },
-    { "name": "天蓝", "hex": "#5AB2FF" }
+    {
+      "name": "星紫",
+      "hex": "#7C6CF6"
+    },
+    {
+      "name": "霞粉",
+      "hex": "#F49AC1"
+    },
+    {
+      "name": "天蓝",
+      "hex": "#5AB2FF"
+    }
   ],
   "identity": "成年女性，蓝紫粉渐层色长发，蓝紫色眼睛，发间别着四角星星发夹，充满好奇心，梦幻气质",
   "style": "anime-clean",
@@ -20,23 +29,29 @@
     {
       "id": "default",
       "name": "基础装",
-      "tags": ["日常"],
+      "tags": [
+        "日常"
+      ],
       "prompt": "穿着白色针织上衣配蓝紫渐变百褶裙，一手托着发光的星形水晶",
-      "image": "images/gemini-default.webp",
-      "imageMeta": { "model": "seedream-5.5", "method": "文生图" }
+      "image": null
     },
     {
       "id": "jk",
       "name": "JK 制服",
-      "tags": ["JK", "校园"],
+      "tags": [
+        "JK",
+        "校园"
+      ],
       "prompt": "穿着白色短袖水手服上衣配蓝紫渐层领结，蓝紫粉渐层百褶裙，手托发光星形水晶",
-      "image": "images/gemini-jk.webp",
-      "imageMeta": { "model": "seedream-5.5", "method": "以基础装为参考图生图" }
+      "image": null
     },
     {
       "id": "star",
       "name": "星空礼服",
-      "tags": ["特别装", "礼服"],
+      "tags": [
+        "特别装",
+        "礼服"
+      ],
       "prompt": "穿着缀满细碎星光的渐层蓝紫色星空礼服，长发随风飘起，身边环绕着透明星球与星环",
       "image": null
     }
