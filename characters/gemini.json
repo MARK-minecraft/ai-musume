@@ -48,7 +48,12 @@
         "校园"
       ],
       "prompt": "穿着白色短袖水手服上衣配蓝紫渐层领结，蓝紫粉渐层百褶裙，手托发光星形水晶",
-      "image": null
+      "image": "images/gemini-jk.webp",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "JK 立绘 · 768×1024",
+        "focus": "50% 50%"
+      }
     },
     {
       "id": "star",

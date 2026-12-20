@@ -43,7 +43,12 @@
         "校园"
       ],
       "prompt": "穿着白衬衫配墨绿色西装校服外套，墨绿色格纹领带，炭黑色格纹百褶裙，手持平板电脑",
-      "image": null
+      "image": "images/chatgpt-jk.webp",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "JK 立绘 · 768×1024",
+        "focus": "50% 50%"
+      }
     },
     {
       "id": "office",

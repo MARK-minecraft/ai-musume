@@ -43,7 +43,12 @@
         "校园"
       ],
       "prompt": "穿着月白色水手服上衣配深紫色领巾，深紫色百褶裙，怀抱一本厚书",
-      "image": null
+      "image": "images/kimi-jk.webp",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "JK 立绘 · 768×1024",
+        "focus": "50% 50%"
+      }
     },
     {
       "id": "moon",

@@ -48,7 +48,12 @@
         "校园"
       ],
       "prompt": "穿着米色西装校服外套与白衬衫，系陶土橙色格纹领结，橙棕色格纹百褶裙，怀里仍抱着书",
-      "image": null
+      "image": "images/claude-jk.webp",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "JK 立绘 · 768×1024",
+        "focus": "50% 50%"
+      }
     },
     {
       "id": "cafe",

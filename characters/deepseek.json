@@ -43,7 +43,12 @@
         "校园"
       ],
       "prompt": "穿着深蓝色水手服上衣，白色条纹领口，浅蓝色领巾，深蓝色百褶裙，手里拿着笔记本和笔",
-      "image": null
+      "image": "images/deepseek-jk.webp",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "JK 立绘 · 768×1024",
+        "focus": "50% 50%"
+      }
     },
     {
       "id": "lab",

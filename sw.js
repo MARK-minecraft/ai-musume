@@ -1,5 +1,5 @@
 /* AI娘图鉴 Service Worker：离线优先，图片运行时缓存 */
-const VERSION = 'v1.4.1';
+const VERSION = 'v1.4.2';
 const CACHE = `ai-musume-${VERSION}`;
 
 const CORE = [

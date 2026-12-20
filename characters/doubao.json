@@ -43,7 +43,12 @@
         "校园"
       ],
       "prompt": "穿着奶白色水手服上衣，配豆沙粉领结和豆沙粉色百褶裙，双手捧着豆沙包，表情元气开心",
-      "image": null
+      "image": "images/doubao-jk.webp",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "JK 立绘 · 768×1024",
+        "focus": "50% 50%"
+      }
     },
     {
       "id": "picnic",
