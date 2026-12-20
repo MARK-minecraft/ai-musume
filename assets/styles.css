@@ -723,7 +723,7 @@ main {
   color: var(--muted);
 }
 .form-grid label.full { grid-column: 1 / -1; }
-.form-grid input, .form-grid textarea {
+.form-grid input, .form-grid textarea, .form-grid select {
   width: 100%;
   padding: 9px 11px;
   border: 1px solid var(--line);
@@ -735,6 +735,21 @@ main {
   font-weight: 400;
   line-height: 1.55;
   resize: vertical;
+}
+.form-grid.three { grid-template-columns: repeat(3, 1fr); }
+.form-grid input[type="color"] {
+  height: 40px;
+  padding: 3px;
+  cursor: pointer;
+}
+.diff-add { grid-template-columns: 118px 1fr; }
+.diff-add .diff-field { grid-row: auto; }
+.editor-sub code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card);
+  font-size: 12px;
 }
 .form-grid input:focus, .form-grid textarea:focus {
   outline: 2px solid color-mix(in srgb, var(--brand) 55%, transparent);

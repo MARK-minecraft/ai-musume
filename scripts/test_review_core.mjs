@@ -6,7 +6,8 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   MAX_CHARACTERS, normalizeTags, validateChanges, buildSubmission, buildIssueTitle, buildIssueBody,
-  buildIssueUrl, parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit
+  buildIssueUrl, parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit,
+  validateNewCharacter, buildNewCharacterSubmission, buildNewCharacterIssueTitle, newCharacterToFile, diffNewCharacter
 } from '../assets/review-core.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -124,6 +125,71 @@ test('buildIssueUrl / buildIssueTitle 正确编码', () => {
   const url = buildIssueUrl('MARK-minecraft/ai-musume', title, buildIssueBody(payload));
   assert.ok(url.startsWith('https://github.com/MARK-minecraft/ai-musume/issues/new?title='));
   assert.ok(!url.includes(' '));
+});
+
+const NEW_CHAR = {
+  id: 'qwen', name: 'Qwen 娘', alias: '小千', vendor: '阿里巴巴', product: '通义千问',
+  homepage: 'https://tongyi.aliyun.com', accent: '#615CED',
+  palette: [{ name: '主色', hex: '#615CED' }, { name: '雾白', hex: '#F5EFE6' }],
+  tagline: '热心肠的万能学姐', personality: '乐于助人', identity: '成年女性，黑色长直发',
+  style: 'anime-clean',
+  variants: [{ id: 'default', name: '基础装', tags: ['日常'], prompt: '蓝紫色衬衫，抱着书挥手' }]
+};
+
+test('validateNewCharacter 合法新角色通过', () => {
+  const r = validateNewCharacter({ character: NEW_CHAR }, { styles: { 'anime-clean': {} }, existingIds: ['claude'] });
+  assert.deepEqual(r, { ok: true, errors: [] });
+});
+
+test('validateNewCharacter 拦截非法 ID、重复 ID、坏链接、未知画风与空形象', () => {
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, id: 'qwen_x' } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, id: '1qwen' } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, id: 'a' } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, id: 'Qwen' } }).ok, true); // 自动转小写
+  assert.equal(validateNewCharacter({ character: NEW_CHAR }, { existingIds: ['qwen'] }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, homepage: 'ftp://x' } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, accent: 'red' } }).ok, false);
+  assert.equal(validateNewCharacter({ character: NEW_CHAR }, { styles: { other: {} } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, variants: [] } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, variants: [{ id: 'default', name: '基础装', tags: [], prompt: 'x' }] } }).ok, false);
+  assert.equal(validateNewCharacter({ character: { ...NEW_CHAR, name: '' } }).ok, false);
+});
+
+test('新增角色投稿 build → parse 往返一致', () => {
+  const payload = buildNewCharacterSubmission({ character: NEW_CHAR, submitter: '千问同学', note: '想加通义千问' });
+  assert.equal(payload.type, 'new-character');
+  assert.equal(buildNewCharacterIssueTitle(payload), '[投稿] 新增角色 Qwen 娘');
+  const parsed = parseIssueBody(buildIssueBody(payload));
+  assert.equal(parsed.type, 'new-character');
+  assert.equal(parsed.character.id, 'qwen');
+  assert.equal(parsed.character.accent, '#615ced');
+  assert.deepEqual(parsed.character.variants[0].tags, ['日常']);
+  assert.equal(parsed.submitter, '千问同学');
+  assert.equal(parseIssueBody(buildIssueBody({ ...payload, character: { ...NEW_CHAR, id: 'bad_id' } })), null);
+});
+
+test('newCharacterToFile 生成符合 build_manifest 的 characters/<id>.json', () => {
+  const payload = buildNewCharacterSubmission({ character: NEW_CHAR });
+  const file = newCharacterToFile(payload);
+  assert.equal(file.id, 'qwen');
+  assert.equal(file.order, 999);
+  assert.equal(file.name, 'Qwen 娘');
+  assert.equal(file.homepage, 'https://tongyi.aliyun.com');
+  assert.equal(file.variants.length, 1);
+  assert.equal(file.variants[0].image, null);
+  assert.equal(file.variants[0].id, 'default');
+});
+
+test('diffNewCharacter 列出新增角色与非空字段', () => {
+  const rows = diffNewCharacter(buildNewCharacterSubmission({ character: NEW_CHAR }));
+  const labels = rows.map(r => `${r.scope}·${r.label}`);
+  assert.ok(labels.includes('角色·角色 ID'));
+  assert.ok(labels.includes('角色·配色'));
+  assert.ok(labels.includes('初始形象 · 基础装·标签'));
+  assert.ok(rows.every(r => r.before === ''));
+  // 未填写的可选字段不出现
+  const sparse = diffNewCharacter(buildNewCharacterSubmission({ character: { ...NEW_CHAR, alias: '', product: '', homepage: '', personality: '', palette: [] } }));
+  assert.ok(!sparse.some(r => r.label === '别名' || r.label === '主页' || r.label === '配色'));
 });
 
 console.log(`\n全部通过：${passed} 个用例`);

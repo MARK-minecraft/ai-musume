@@ -2,7 +2,8 @@
 import {
   MAX_REVIEW_ITEMS, CHAR_FIELDS, VARIANT_FIELDS,
   normalizeTags, validateChanges, buildSubmission, buildIssueTitle, buildIssueBody, buildIssueUrl,
-  parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit
+  parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit,
+  validateNewCharacter, buildNewCharacterSubmission, buildNewCharacterIssueTitle, newCharacterToFile, diffNewCharacter
 } from './review-core.js';
 
 const REPO = 'MARK-minecraft/ai-musume';
@@ -30,6 +31,8 @@ const detail = $('#detail');
 const detailBody = $('#detail-body');
 const editorDlg = $('#editor');
 const editorForm = $('#editor-form');
+const creatorDlg = $('#creator');
+const creatorForm = $('#creator-form');
 const reviewDlg = $('#review');
 const toastEl = $('#toast');
 
@@ -68,7 +71,7 @@ function setToken(t) {
 }
 
 function topLayerHost() {
-  const open = [reviewDlg, editorDlg, detail].find(d => d && d.open);
+  const open = [reviewDlg, creatorDlg, editorDlg, detail].find(d => d && d.open);
   return open || document.body;
 }
 
@@ -174,6 +177,13 @@ function renderHeroStats() {
     <span class="stat"><b>${s.variants}</b> 套形象</span>
     <span class="stat"><b>${s.images}</b> 张立绘</span>
     <span class="stat"><b>${styles}</b> 种画风</span>`;
+
+  const btnNew = $('#btn-new');
+  if (btnNew) {
+    const full = lim.count >= lim.max;
+    btnNew.disabled = full;
+    btnNew.textContent = full ? `已满 ${lim.max} 位` : '＋ 新增角色';
+  }
 }
 
 function renderChips() {
@@ -496,6 +506,160 @@ async function adminSaveDirect() {
   }
 }
 
+/* ------------------------------ 新增角色 ------------------------------ */
+
+function fillCreatorOptions() {
+  const sel = creatorForm.elements.style;
+  const cur = sel.value;
+  sel.innerHTML = Object.entries(manifest.styles)
+    .map(([id, s]) => `<option value="${esc(id)}">${esc(s.name)}</option>`)
+    .join('');
+  if (cur && manifest.styles[cur]) sel.value = cur;
+  const vendors = [...new Set(manifest.characters.map(c => c.vendor).filter(Boolean))];
+  $('#vendor-datalist').innerHTML = vendors.map(v => `<option value="${esc(v)}"></option>`).join('');
+}
+
+function openCreator() {
+  const lim = characterLimit(manifest.characters);
+  if (lim.count >= lim.max) {
+    toast(`图鉴已收录 ${lim.max} 位角色，暂时无法新增`);
+    return;
+  }
+  creatorForm.reset();
+  fillCreatorOptions();
+  const errEl = $('#creator-error');
+  errEl.hidden = true;
+  errEl.textContent = '';
+  $('#creator-direct').hidden = !getToken();
+  if (!creatorDlg.open) creatorDlg.showModal();
+}
+
+function collectNewPayload() {
+  const f = creatorForm.elements;
+  const val = n => f[n].value.trim();
+  const character = {
+    id: val('id').toLowerCase(),
+    name: val('name'),
+    alias: val('alias'),
+    vendor: val('vendor'),
+    product: val('product'),
+    homepage: val('homepage'),
+    accent: f.accent.value.toLowerCase(),
+    tagline: val('tagline'),
+    personality: val('personality'),
+    identity: val('identity'),
+    style: val('style'),
+    palette: [
+      { name: '主色', hex: f.accent.value.toLowerCase() },
+      { name: '辅色', hex: f.color2.value.toLowerCase() },
+      { name: '点缀色', hex: f.color3.value.toLowerCase() }
+    ],
+    variants: [{
+      id: 'default',
+      name: val('v_name'),
+      tags: normalizeTags(val('v_tags')),
+      prompt: val('v_prompt')
+    }]
+  };
+  return buildNewCharacterSubmission({ character, submitter: val('submitter'), note: val('note') });
+}
+
+function validateCreator() {
+  const payload = collectNewPayload();
+  const errEl = $('#creator-error');
+  const { ok, errors } = validateNewCharacter(payload, {
+    styles: manifest.styles,
+    existingIds: manifest.characters.map(c => c.id)
+  });
+  if (!ok) {
+    errEl.textContent = errors[0];
+    errEl.hidden = false;
+    return null;
+  }
+  errEl.hidden = true;
+  return payload;
+}
+
+function submitCreatorIssue() {
+  const payload = validateCreator();
+  if (!payload) return;
+  const title = buildNewCharacterIssueTitle(payload);
+  const body = buildIssueBody(payload);
+  window.open(buildIssueUrl(REPO, title, body), '_blank', 'noopener');
+  toast('已打开发布页：确认标题后点 Submit new issue 即可');
+}
+
+function copyCreatorPayload() {
+  const payload = validateCreator();
+  if (!payload) return;
+  const title = buildNewCharacterIssueTitle(payload);
+  copyText(`${title}\n\n${buildIssueBody(payload)}`, '已复制投稿内容，可粘贴到 GitHub Issue');
+}
+
+function manifestCharFromFile(file) {
+  const stylePrompt = manifest.styles?.[file.style]?.prompt ?? '';
+  return {
+    ...file,
+    styleName: manifest.styles?.[file.style]?.name ?? file.style,
+    variants: file.variants.map(v => ({
+      id: v.id,
+      key: `${file.id}-${v.id}`,
+      name: v.name,
+      tags: v.tags,
+      prompt: v.prompt,
+      finalPrompt: `${file.identity}。${v.prompt}。${stylePrompt}。全年龄向。`,
+      negative: manifest.negative,
+      image: null,
+      imageMeta: null
+    }))
+  };
+}
+
+function addCharacterLocally(file) {
+  manifest.characters.push(manifestCharFromFile(file));
+  manifest.stats.characters = manifest.characters.length;
+  manifest.stats.variants = manifest.characters.reduce((n, c) => n + c.variants.length, 0);
+  manifest.stats.images = manifest.characters.reduce((n, c) => n + c.variants.filter(v => v.image).length, 0);
+  rebuildItems();
+  renderHeroStats();
+  renderChips();
+  render();
+}
+
+async function adminCreateDirect() {
+  const payload = validateCreator();
+  if (!payload) return;
+  if (!getToken()) {
+    toast('需要先在审核台连接 GitHub 才能直接发布');
+    return;
+  }
+  const errEl = $('#creator-error');
+  const btn = $('#creator-direct');
+  btn.disabled = true;
+  btn.textContent = '发布中…';
+  try {
+    const file = newCharacterToFile(payload);
+    const filePath = `characters/${file.id}.json`;
+    await gh(`/repos/${REPO}/contents/${filePath}`, {
+      method: 'PUT',
+      body: {
+        message: `feat: 直接新增角色 ${file.name}（${file.id}）`,
+        content: utf8ToBase64(JSON.stringify(file, null, 2) + '\n'),
+        branch: 'main'
+      }
+    });
+    creatorDlg.close();
+    addCharacterLocally(file);
+    toast(`已新增 ${file.name}，GitHub Pages 约 1 分钟后生效`);
+  } catch (e) {
+    errEl.textContent = `发布失败：${e.status === 422 ? `文件 characters/${payload.character.id}.json 已存在` : e.message}`;
+    errEl.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '直接保存并发布';
+  }
+}
+
 /* ------------------------------ 审核台 ------------------------------ */
 
 function tokenSetupHTML(errorMsg = '') {
@@ -553,37 +717,84 @@ function buildDemoReview() {
       })
     });
   }
+  list.push({
+    issue: { number: 126, html_url: `${REPO_URL}/issues/126`, created_at: now, user: { login: 'qwen-fan' } },
+    payload: buildNewCharacterSubmission({
+      character: {
+        id: 'qwen',
+        name: 'Qwen 娘',
+        alias: '小千',
+        vendor: '阿里巴巴',
+        product: '通义千问',
+        homepage: 'https://tongyi.aliyun.com',
+        accent: '#615ced',
+        palette: [{ name: '主色', hex: '#615ced' }, { name: '雾白', hex: '#f5efe6' }, { name: '点缀色', hex: '#1f2328' }],
+        tagline: '热心肠的万能学姐',
+        personality: '乐于助人，擅长把复杂的事情讲得通俗易懂；被夸奖时会不好意思地摆摆手。',
+        identity: '成年女性，乌黑及腰长直发，深紫色眼睛，温柔又元气的笑容',
+        style: Object.keys(manifest.styles)[0] ?? 'anime-clean',
+        variants: [{
+          id: 'default', name: '基础装', tags: ['日常'],
+          prompt: '穿着蓝紫色渐变衬衫和白色长裙，怀里抱着一摞书，向你挥手打招呼'
+        }]
+      },
+      submitter: '千问同学',
+      note: '希望图鉴里也有通义千问的拟人形象'
+    })
+  });
   return list;
 }
 
 function reviewItemHTML({ issue, payload }) {
-  const char = manifest.characters.find(c => c.id === payload.charId);
-  const variant = char?.variants.find(v => v.id === payload.variantId);
-  const diffs = char && variant ? diffSubmission(char, variant, payload) : [];
+  const isNew = payload.type === 'new-character';
   const who = payload.submitter || issue.user?.login || '匿名';
   const when = issue.created_at
     ? new Date(issue.created_at).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
     : '';
-  const title = char && variant ? `${esc(char.name)} · ${esc(variant.name)}` : `${esc(payload.charId)} · ${esc(payload.variantId)}`;
-  const targetOk = Boolean(char && variant);
   const busy = reviewState.busy === issue.number;
-  const diffHTML = !targetOk
-    ? `<p class="ri-warn">目标角色或形象在当前图鉴里不存在，无法发布。</p>`
-    : diffs.length
-      ? diffs.map(d => `<div class="diff"><span class="diff-field">${esc(d.scope)} · ${esc(d.label)}</span><del>${esc(d.before || '（空）')}</del><ins>${esc(d.after || '（空）')}</ins></div>`).join('')
-      : `<p class="ri-warn">该投稿与当前线上内容完全一致，没有可发布的改动。</p>`;
+
+  let title, diffHTML, canApprove;
+  if (isNew) {
+    const nc = payload.character;
+    const exists = manifest.characters.some(c => c.id === nc.id);
+    const lim = characterLimit(manifest.characters);
+    let warn = '';
+    if (exists) warn = `角色 ID「${esc(nc.id)}」已存在于图鉴，无法重复新增。`;
+    else if (lim.count >= lim.max) warn = `已达到 ${lim.max} 位角色收录上限，无法新增。`;
+    canApprove = !warn;
+    title = `${esc(nc.name)} <span class="pill plain">${esc(nc.id)}</span>`;
+    diffHTML = diffNewCharacter(payload)
+      .map(d => {
+        const after = d.scope === '角色' && d.field === 'style'
+          ? `${manifest.styles?.[d.after]?.name ?? d.after}（${d.after}）`
+          : (d.after || '（空）');
+        return `<div class="diff diff-add"><span class="diff-field">${esc(d.scope)} · ${esc(d.label)}</span><ins>${esc(after)}</ins></div>`;
+      })
+      .join('') + (warn ? `<p class="ri-warn">${warn}</p>` : '');
+  } else {
+    const char = manifest.characters.find(c => c.id === payload.charId);
+    const variant = char?.variants.find(v => v.id === payload.variantId);
+    const diffs = char && variant ? diffSubmission(char, variant, payload) : [];
+    canApprove = Boolean(char && variant && diffs.length);
+    title = char && variant ? `${esc(char.name)} · ${esc(variant.name)}` : `${esc(payload.charId)} · ${esc(payload.variantId)}`;
+    diffHTML = !char || !variant
+      ? `<p class="ri-warn">目标角色或形象在当前图鉴里不存在，无法发布。</p>`
+      : diffs.length
+        ? diffs.map(d => `<div class="diff"><span class="diff-field">${esc(d.scope)} · ${esc(d.label)}</span><del>${esc(d.before || '（空）')}</del><ins>${esc(d.after || '（空）')}</ins></div>`).join('')
+        : `<p class="ri-warn">该投稿与当前线上内容完全一致，没有可发布的改动。</p>`;
+  }
 
   return `<article class="review-item" data-issue="${issue.number}">
     <div class="ri-head">
-      <span class="pill">修改</span>
+      <span class="pill">${isNew ? '新增角色' : '修改'}</span>
       <a href="${esc(issue.html_url || '#')}" target="_blank" rel="noopener">#${issue.number}</a>
       <strong>${title}</strong>
       <span>by ${esc(who)}${when ? ' · ' + esc(when) : ''}</span>
     </div>
-    ${payload.note ? `<p class="ri-note"><b>修改说明：</b>${esc(payload.note)}</p>` : ''}
+    ${payload.note ? `<p class="ri-note"><b>${isNew ? '新增理由：' : '修改说明：'}</b>${esc(payload.note)}</p>` : ''}
     ${diffHTML}
     <div class="ri-actions">
-      <button class="btn btn-sm btn-approve" type="button" data-approve="${issue.number}" ${(!targetOk || !diffs.length || busy) ? 'disabled' : ''}>${busy ? '发布中…' : '✓ 通过并发布'}</button>
+      <button class="btn btn-sm btn-approve" type="button" data-approve="${issue.number}" ${(!canApprove || busy) ? 'disabled' : ''}>${busy ? '发布中…' : '✓ 通过并发布'}</button>
       <button class="btn btn-sm btn-reject" type="button" data-reject="${issue.number}" ${busy ? 'disabled' : ''}>✕ 驳回并关闭</button>
     </div>
   </article>`;
@@ -598,7 +809,7 @@ function reviewListHTML() {
     return `${notice}<div class="review-empty"><p>正在读取投稿…</p></div>`;
   }
   if (!reviewState.items.length) {
-    return `${notice}<div class="review-empty"><p class="empty-icon">✿</p><p>暂时没有待审核的投稿。<br>访客在任意形象详情里点“修改此形象”提交后会出现在这里。</p></div>`;
+    return `${notice}<div class="review-empty"><p class="empty-icon">✿</p><p>暂时没有待审核的投稿。<br>访客在任意形象详情里点“修改此形象”，或在首页点“＋ 新增角色”提交后会出现在这里。</p></div>`;
   }
   return notice + reviewState.items.map(reviewItemHTML).join('');
 }
@@ -719,6 +930,10 @@ async function approveSubmission(number) {
   const entry = reviewState.items.find(x => x.issue.number === number);
   if (!entry) return;
   const { issue, payload } = entry;
+  if (payload.type === 'new-character') {
+    approveNewCharacter(entry);
+    return;
+  }
   const char = manifest.characters.find(c => c.id === payload.charId);
   const variant = char?.variants.find(v => v.id === payload.variantId);
   if (!char || !variant) { toast('目标角色或形象已不存在'); return; }
@@ -766,6 +981,54 @@ async function approveSubmission(number) {
   } catch (e) {
     reviewState.busy = 0;
     reviewState.notice = `发布 #${number} 失败：${e.message}`;
+    renderReviewShell();
+  }
+}
+
+async function approveNewCharacter(entry) {
+  const { issue, payload } = entry;
+  const nc = payload.character;
+  if (manifest.characters.some(c => c.id === nc.id)) { toast(`角色 ID「${nc.id}」已存在，无法新增`); return; }
+  const lim = characterLimit(manifest.characters);
+  if (lim.count >= lim.max) { toast(`已达到 ${lim.max} 位角色上限，无法新增`); return; }
+
+  reviewState.busy = issue.number;
+  reviewState.notice = '';
+  renderReviewShell();
+  try {
+    const file = newCharacterToFile(payload);
+    const filePath = `characters/${file.id}.json`;
+    await gh(`/repos/${REPO}/contents/${filePath}`, {
+      method: 'PUT',
+      body: {
+        message: `feat(review): 通过 #${issue.number} 的投稿，新增角色 ${file.name}（${file.id}）`,
+        content: utf8ToBase64(JSON.stringify(file, null, 2) + '\n'),
+        branch: 'main'
+      }
+    });
+    let closeWarn = '';
+    try {
+      const lines = diffNewCharacter(payload).map(d => `- **${d.scope} · ${d.label}**：${d.after}`).join('\n');
+      await gh(`/repos/${REPO}/issues/${issue.number}/comments`, {
+        method: 'POST',
+        body: { body: `✅ 已通过审核，新角色「${file.name}」已上线，GitHub Pages 稍后自动更新，感谢投稿！\n\n${lines}` }
+      });
+      await gh(`/repos/${REPO}/issues/${issue.number}`, {
+        method: 'PATCH',
+        body: { state: 'closed', state_reason: 'completed' }
+      });
+    } catch (e) {
+      closeWarn = `（已发布，但关闭 Issue 失败：${e.message}）`;
+    }
+    reviewState.items = reviewState.items.filter(x => x.issue.number !== issue.number);
+    reviewState.total = Math.max(0, reviewState.total - 1);
+    reviewState.busy = 0;
+    addCharacterLocally(file);
+    renderReviewShell();
+    toast(`已新增角色 ${file.name}${closeWarn}`);
+  } catch (e) {
+    reviewState.busy = 0;
+    reviewState.notice = `发布 #${issue.number} 失败：${e.status === 422 ? `文件 characters/${nc.id}.json 已存在` : e.message}`;
     renderReviewShell();
   }
 }
@@ -902,6 +1165,17 @@ function bindEvents() {
     toast('已打开 GitHub 投稿页：登录后点 Create 提交，等待审核');
   });
 
+  // 新增角色
+  $('#btn-new').addEventListener('click', openCreator);
+  $('#creator-close').addEventListener('click', () => creatorDlg.close());
+  $('#creator-cancel').addEventListener('click', () => creatorDlg.close());
+  $('#creator-direct').addEventListener('click', adminCreateDirect);
+  $('#creator-copy').addEventListener('click', copyCreatorPayload);
+  creatorForm.addEventListener('submit', e => {
+    e.preventDefault();
+    submitCreatorIssue();
+  });
+
   // 审核台
   $('#review-close').addEventListener('click', () => reviewDlg.close());
   $('#review-body').addEventListener('click', e => {
@@ -1014,6 +1288,8 @@ async function init() {
   } else if (params.get('open') === 'edit') {
     const k = params.get('key');
     if (k && findItem(k)) openEditor(k);
+  } else if (params.get('open') === 'new') {
+    openCreator();
   }
 }
 

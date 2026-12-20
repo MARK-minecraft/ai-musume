@@ -55,6 +55,7 @@
         <span class="filter-label">形象</span>
         <div class="chips" id="kind-chips"></div>
         <span class="count">共 <b id="count">0</b> 套</span>
+        <button id="btn-new" class="btn btn-soft btn-sm" type="button" title="提交一位新的 AI 娘">＋ 新增角色</button>
       </div>
     </section>
 
@@ -125,6 +126,68 @@
         <button class="btn btn-soft" type="button" id="editor-copy">复制投稿内容</button>
         <button class="btn btn-soft" type="button" id="editor-direct" hidden>直接保存并发布</button>
         <button class="btn btn-primary" type="submit" id="editor-submit">提交审核（GitHub Issue）</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="creator" class="editor" aria-label="新增角色">
+    <button class="detail-close" id="creator-close" type="button" aria-label="关闭">×</button>
+    <form id="creator-form" class="editor-body" novalidate>
+      <header class="editor-head">
+        <p class="eyebrow">NEW CHARACTER</p>
+        <h2>新增 AI 娘</h2>
+        <p class="editor-sub">提交后会进入审核队列，通过后自动创建 <code>characters/&lt;id&gt;.json</code> 并上线。站内暂不支持上传立绘，可上线后按提示词生成再提 PR。</p>
+      </header>
+
+      <fieldset>
+        <legend>角色信息</legend>
+        <div class="form-grid">
+          <label>角色 ID（小写字母 / 数字 / 连字符）<input name="id" maxlength="20" placeholder="例如 qwen" required></label>
+          <label>名称 <input name="name" maxlength="30" placeholder="例如 Qwen 娘" required></label>
+          <label>别名 <input name="alias" maxlength="20" placeholder="例如 小千"></label>
+          <label>厂商 <input name="vendor" maxlength="30" list="vendor-datalist" placeholder="例如 阿里巴巴" required></label>
+          <label>产品 <input name="product" maxlength="30" placeholder="例如 通义千问"></label>
+          <label>主页（可选） <input name="homepage" maxlength="200" placeholder="https://…"></label>
+          <label>一句话印象 <input name="tagline" maxlength="60" required></label>
+          <label>画风 <select name="style" required></select></label>
+          <label class="full">性格设定 <textarea name="personality" rows="2" maxlength="300"></textarea></label>
+          <label class="full">身份锚点（外貌，不随服装变化） <textarea name="identity" rows="2" maxlength="200" required></textarea></label>
+        </div>
+        <datalist id="vendor-datalist"></datalist>
+      </fieldset>
+
+      <fieldset>
+        <legend>配色</legend>
+        <div class="form-grid three">
+          <label>主色 <input type="color" name="accent" value="#5ab2ff"></label>
+          <label>辅色 <input type="color" name="color2" value="#f5efe6"></label>
+          <label>点缀色 <input type="color" name="color3" value="#1f2328"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>初始形象 · 基础装</legend>
+        <div class="form-grid">
+          <label>形象名称 <input name="v_name" maxlength="30" value="基础装" required></label>
+          <label>标签（逗号分隔，第一个决定分类） <input name="v_tags" maxlength="80" value="日常" required></label>
+          <label class="full">服装与动作描述 <textarea name="v_prompt" rows="3" maxlength="300" required></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>投稿信息</legend>
+        <div class="form-grid">
+          <label>投稿人昵称（可选） <input name="submitter" maxlength="30" placeholder="会显示在投稿 Issue 里"></label>
+          <label>新增理由（可选） <input name="note" maxlength="200" placeholder="为什么想加这位 AI 娘"></label>
+        </div>
+        <p class="form-error" id="creator-error" hidden></p>
+      </fieldset>
+
+      <footer class="editor-actions">
+        <button class="btn btn-soft" type="button" id="creator-cancel">取消</button>
+        <button class="btn btn-soft" type="button" id="creator-copy">复制投稿内容</button>
+        <button class="btn btn-soft" type="button" id="creator-direct" hidden>直接保存并发布</button>
+        <button class="btn btn-primary" type="submit">提交审核（GitHub Issue）</button>
       </footer>
     </form>
   </dialog>

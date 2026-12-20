@@ -37,7 +37,9 @@
 
 ## 添加一位新 AI 娘
 
-复制 `templates/character.template.json` 为 `characters/<id>.json`，按模板填写：
+**最省事的方式**：打开网站首页，点筛选栏的“＋ 新增角色”，填好设定、配色与初始形象后提交 GitHub Issue；仓库所有者在审核台点“通过并发布”即可自动生成 `characters/<id>.json` 并上线（默认形象 id 为 `default`，`order` 为 `999`）。站内表单暂不支持上传立绘，上线后可以按提示词生成再提 PR 补图。
+
+也可以手动复制 `templates/character.template.json` 为 `characters/<id>.json`，按模板填写：
 
 | 字段 | 说明 |
 | --- | --- |
