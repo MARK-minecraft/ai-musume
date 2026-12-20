@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHAR_DIR = join(ROOT, 'characters');
 const OUT_FILE = join(ROOT, 'data', 'manifest.json');
-const MAX_CHARACTERS = 30;   // 图鉴最多收录 30 位角色
+const MAX_CHARACTERS = 120;  // 图鉴最多收录 120 位角色
 const MAX_REVIEW_ITEMS = 30; // 审核台单次最多展示 30 条投稿
 
 const errors = [];

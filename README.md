@@ -31,7 +31,7 @@
 - **图鉴应用**：纯静态 PWA，无需后端、无需构建；支持筛选、搜索、随机抽卡、收藏、深浅色、一键复制完整提示词与负面提示词。
 - **访客修改（投稿）**：任意形象详情页点“✎ 修改此形象”，在表单里改完即可一键生成 GitHub Issue 投稿，或复制投稿内容转发给审核者。
 - **站内审核台**：仓库所有者在网页里填入 GitHub 细粒度令牌，就能看到每条投稿的字段级 diff，点“通过并发布”直接提交到仓库并关闭 Issue，或填写原因驳回。审核台最多显示 30 条待审核投稿。
-- **收录上限**：图鉴最多收录 **30 位角色**，构建脚本与审核台都会校验名额。
+- **收录上限**：图鉴最多收录 **120 位角色**，构建脚本与审核台都会校验名额。
 - **离线可安装**：用 Edge / Chrome 打开后可“安装为应用”，桌面独立窗口运行；Service Worker 缓存页面与已看过的图片。
 - **零依赖**：前端原生 HTML/CSS/JS；构建清单与测试只需要 Node 18+。
 
@@ -67,7 +67,7 @@
 
 - 访客只能修改以下白名单字段：角色 `name / alias / tagline / personality / identity`，形象 `name / tags / prompt`；立绘、配色、id 等不通过投稿修改（改用 PR）。
 - 每条投稿都有长度与标签数量校验；与线上内容完全一致的投稿无法通过，只能驳回关闭。
-- 收录上限 30 位角色（`scripts/build_manifest.mjs` 与 `assets/review-core.js` 中的 `MAX_CHARACTERS`）；审核台单次最多列出 30 条待审核投稿（`MAX_REVIEW_ITEMS`）。
+- 收录上限 120 位角色（`scripts/build_manifest.mjs` 与 `assets/review-core.js` 中的 `MAX_CHARACTERS`）；审核台单次最多列出 30 条待审核投稿（`MAX_REVIEW_ITEMS`）。
 - 通过审核后由 GitHub Actions 自动运行 `node scripts/build_manifest.mjs`、把更新后的 `data/manifest.json` 提交回 `main` 并重新部署 Pages，通常 1 分钟左右生效。
 
 ## 在线体验与本地运行

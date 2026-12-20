@@ -1,6 +1,6 @@
 /* 投稿、审核与发布相关的纯函数：浏览器与 Node 共用，不依赖 DOM */
 
-export const MAX_CHARACTERS = 30;
+export const MAX_CHARACTERS = 120;
 export const MAX_REVIEW_ITEMS = 30;
 
 export const CHAR_FIELDS = [

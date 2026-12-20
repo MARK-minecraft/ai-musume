@@ -110,11 +110,11 @@ test('base64 编解码支持中文与换行', () => {
   assert.equal(base64ToUtf8(utf8ToBase64(text)), text);
 });
 
-test('characterLimit 计算 30 位上限', () => {
-  assert.equal(MAX_CHARACTERS, 30);
-  const lim = characterLimit(new Array(30).fill({}));
-  assert.deepEqual(lim, { count: 30, max: 30, ok: true, remaining: 0 });
-  assert.equal(characterLimit(new Array(31).fill({})).ok, false);
+test('characterLimit 计算 120 位上限', () => {
+  assert.equal(MAX_CHARACTERS, 120);
+  const lim = characterLimit(new Array(120).fill({}));
+  assert.deepEqual(lim, { count: 120, max: 120, ok: true, remaining: 0 });
+  assert.equal(characterLimit(new Array(121).fill({})).ok, false);
 });
 
 test('buildIssueUrl / buildIssueTitle 正确编码', () => {
