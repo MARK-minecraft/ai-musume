@@ -4,7 +4,7 @@ import {
   normalizeTags, validateChanges, buildSubmission, buildIssueTitle, buildIssueBody, buildIssueUrl,
   parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit,
   validateNewCharacter, buildNewCharacterSubmission, buildNewCharacterIssueTitle, newCharacterToFile, diffNewCharacter
-} from './review-core.js';
+} from './review-core.js?v=1.5.0';
 
 const REPO = 'MARK-minecraft/ai-musume';
 const REPO_URL = `https://github.com/${REPO}`;
@@ -520,18 +520,28 @@ function fillCreatorOptions() {
 }
 
 function openCreator() {
-  const lim = characterLimit(manifest.characters);
-  if (lim.count >= lim.max) {
-    toast(`图鉴已收录 ${lim.max} 位角色，暂时无法新增`);
-    return;
+  try {
+    const lim = characterLimit(manifest.characters);
+    if (lim.count >= lim.max) {
+      toast(`图鉴已收录 ${lim.max} 位角色，暂时无法新增`);
+      return;
+    }
+    creatorForm.reset();
+    fillCreatorOptions();
+    const errEl = $('#creator-error');
+    errEl.hidden = true;
+    errEl.textContent = '';
+    $('#creator-direct').hidden = !getToken();
+    if (typeof creatorDlg.showModal === 'function') {
+      if (!creatorDlg.open) creatorDlg.showModal();
+    } else {
+      creatorDlg.setAttribute('open', '');
+      creatorDlg.classList.add('dialog-fallback');
+    }
+  } catch (err) {
+    console.error('打开新增角色表单失败：', err);
+    toast(`打开表单失败：${err.message}，请刷新页面后重试`);
   }
-  creatorForm.reset();
-  fillCreatorOptions();
-  const errEl = $('#creator-error');
-  errEl.hidden = true;
-  errEl.textContent = '';
-  $('#creator-direct').hidden = !getToken();
-  if (!creatorDlg.open) creatorDlg.showModal();
 }
 
 function collectNewPayload() {
@@ -1245,7 +1255,15 @@ function bindPWA() {
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service Worker 注册失败：', err));
+    // 新版本 Service Worker 接管后自动刷新一次，避免旧缓存导致按钮无响应
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => reg.update().catch(() => {}))
+      .catch(err => console.warn('Service Worker 注册失败：', err));
   }
 }
 
