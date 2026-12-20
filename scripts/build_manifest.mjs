@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHAR_DIR = join(ROOT, 'characters');
 const OUT_FILE = join(ROOT, 'data', 'manifest.json');
+const MAX_CHARACTERS = 30;   // 图鉴最多收录 30 位角色
+const MAX_REVIEW_ITEMS = 30; // 审核台单次最多展示 30 条投稿
 
 const errors = [];
 const warnings = [];
@@ -106,6 +108,10 @@ for (const file of readdirSync(CHAR_DIR).filter(f => f.endsWith('.json')).sort()
 
 characters.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 
+if (characters.length > MAX_CHARACTERS) {
+  fail(`角色数量 ${characters.length} 超过上限 ${MAX_CHARACTERS}，请先删减或合并后再提交`);
+}
+
 const allVariants = characters.flatMap(c => c.variants);
 const manifest = {
   version: 1,
@@ -115,6 +121,10 @@ const manifest = {
     description: '统一提示词模板 + 可安装的离线图鉴，收录各家 AI 娘的不同形象。',
     license: 'CC BY-NC-SA 4.0',
     disclaimer: '非官方同人作品，与各厂商无关；角色均为成年人设定，全年龄向。'
+  },
+  limits: {
+    maxCharacters: MAX_CHARACTERS,
+    maxReviewItems: MAX_REVIEW_ITEMS
   },
   stats: {
     characters: characters.length,

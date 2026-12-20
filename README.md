@@ -29,8 +29,46 @@
 - **角色设定结构化**：每位 AI 娘一个 `characters/<id>.json`，外貌锚点与服装变体分开写。
 - **提示词分层拼装**：`身份层 + 形象层 + 风格层`，保证换了 JK、礼服、Q 版还是同一个人。
 - **图鉴应用**：纯静态 PWA，无需后端、无需构建；支持筛选、搜索、随机抽卡、收藏、深浅色、一键复制完整提示词与负面提示词。
+- **访客修改（投稿）**：任意形象详情页点“✎ 修改此形象”，在表单里改完即可一键生成 GitHub Issue 投稿，或复制投稿内容转发给审核者。
+- **站内审核台**：仓库所有者在网页里填入 GitHub 细粒度令牌，就能看到每条投稿的字段级 diff，点“通过并发布”直接提交到仓库并关闭 Issue，或填写原因驳回。审核台最多显示 30 条待审核投稿。
+- **收录上限**：图鉴最多收录 **30 位角色**，构建脚本与审核台都会校验名额。
 - **离线可安装**：用 Edge / Chrome 打开后可“安装为应用”，桌面独立窗口运行；Service Worker 缓存页面与已看过的图片。
-- **零依赖**：前端原生 HTML/CSS/JS；构建清单只需要 Node 18+。
+- **零依赖**：前端原生 HTML/CSS/JS；构建清单与测试只需要 Node 18+。
+
+## 修改与审核是怎么运转的
+
+整个流程不需要任何服务器，全部跑在 GitHub Pages + GitHub REST API 上：
+
+```
+访客 → 详情页「✎ 修改此形象」→ 填写表单 → 打开预填好的 GitHub Issue → 提交
+                                                      ↓
+仓库所有者 → 网站「审核台」→ 连接细粒度令牌 → 查看 diff
+                                                      ├─ ✓ 通过并发布：写回 characters/*.json → 关闭 Issue → Actions 自动重建清单并上线
+                                                      └─ ✕ 驳回并关闭：评论原因并关闭 Issue
+```
+
+**体验审核台**：打开 `index.html?open=review&demo=1` 可以直接看演示界面（演示数据不会调用 GitHub API）；`index.html?open=edit&key=claude-jk` 可直接打开某套形象的修改表单。
+
+<p align="center">
+  <img src="./docs/preview-edit.jpg" alt="修改形象表单截图" width="47%">
+  <img src="./docs/preview-review.jpg" alt="投稿审核台截图" width="47%">
+</p>
+
+**连接真实仓库**（仅仓库所有者需要）：
+
+1. 打开 GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token。
+2. Repository access 选 **Only select repositories**，勾选 `你的用户名/ai-musume`。
+3. Repository permissions：`Contents` 设为 **Read and write**，`Issues` 设为 **Read and write**。
+4. 打开网站右上角 **审核台**，粘贴 `github_pat_…` 令牌并点“保存并验证”。
+
+令牌只保存在当前浏览器的 `localStorage` 里，直接由浏览器调用 `api.github.com`；在公共电脑上用完请点“退出审核”清除。
+
+**规则与限制**
+
+- 访客只能修改以下白名单字段：角色 `name / alias / tagline / personality / identity`，形象 `name / tags / prompt`；立绘、配色、id 等不通过投稿修改（改用 PR）。
+- 每条投稿都有长度与标签数量校验；与线上内容完全一致的投稿无法通过，只能驳回关闭。
+- 收录上限 30 位角色（`scripts/build_manifest.mjs` 与 `assets/review-core.js` 中的 `MAX_CHARACTERS`）；审核台单次最多列出 30 条待审核投稿（`MAX_REVIEW_ITEMS`）。
+- 通过审核后由 GitHub Actions 自动运行 `node scripts/build_manifest.mjs`、把更新后的 `data/manifest.json` 提交回 `main` 并重新部署 Pages，通常 1 分钟左右生效。
 
 ## 在线体验与本地运行
 
@@ -45,10 +83,11 @@ npx serve .
 # 然后打开 http://localhost:5173
 ```
 
-修改了 `characters/*.json` 或 `prompts/*` 之后，重新生成清单：
+修改了 `characters/*.json` 或 `prompts/*` 之后，重新生成清单并跑一遍测试：
 
 ```powershell
 node scripts/build_manifest.mjs
+node scripts/test_review_core.mjs
 ```
 
 ## 收录角色
@@ -83,8 +122,9 @@ node scripts/build_manifest.mjs
 ai-musume/
 ├─ index.html                 PWA 入口
 ├─ assets/
-│  ├─ styles.css              全部样式（深浅色主题）
-│  ├─ app.js                  筛选、搜索、收藏、详情、抽卡、PWA 安装
+│  ├─ styles.css              全部样式（深浅色主题 + 表单 + 审核台）
+│  ├─ app.js                  浏览、筛选、收藏、详情、抽卡、修改表单、审核台、PWA 安装
+│  ├─ review-core.js          投稿校验 / 解析 / diff / 应用修改（浏览器与 Node 共用）
 │  ├─ icon.svg / icon-192.png / icon-512.png
 ├─ manifest.webmanifest       PWA 清单
 ├─ sw.js                      Service Worker（离线缓存）
@@ -96,9 +136,11 @@ ai-musume/
 │  └─ README.md               提示词规范
 ├─ images/                    立绘（3:4 WebP）
 ├─ docs/                      README 用的截图与文档素材
-├─ scripts/build_manifest.mjs 校验 + 拼装 + 生成清单
+├─ scripts/
+│  ├─ build_manifest.mjs      校验 + 上限检查 + 拼装 + 生成清单
+│  └─ test_review_core.mjs    投稿/审核核心逻辑的 11 个断言测试
 ├─ templates/character.template.json
-├─ .github/workflows/pages.yml 自动部署到 GitHub Pages
+├─ .github/workflows/pages.yml 自动校验、回写 manifest 并部署到 GitHub Pages
 ├─ CONTRIBUTING.md / LICENSE / LICENSE-CONTENT.md
 └─ package.json               仅提供 build / serve 快捷脚本，无依赖
 ```

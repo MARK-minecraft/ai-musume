@@ -24,6 +24,7 @@
       <input id="search" type="search" placeholder="搜索 AI 娘、厂商、服装、画风…" autocomplete="off" aria-label="搜索">
     </label>
     <div class="top-actions">
+      <button id="btn-review" class="btn btn-ghost" type="button" title="管理投稿与审核">审核台</button>
       <button id="btn-gacha" class="btn btn-soft" type="button" title="随机抽一张形象"><span aria-hidden="true">✦</span> 随机抽卡</button>
       <button id="btn-install" class="btn btn-primary" type="button" hidden>安装应用</button>
       <button id="btn-theme" class="icon-btn" type="button" title="切换深浅色" aria-label="切换深浅色">☾</button>
@@ -79,6 +80,58 @@
   <dialog id="detail" class="detail" aria-label="形象详情">
     <button class="detail-close" id="detail-close" type="button" aria-label="关闭">×</button>
     <div class="detail-body" id="detail-body"></div>
+  </dialog>
+
+  <dialog id="editor" class="editor" aria-label="修改形象">
+    <button class="detail-close" id="editor-close" type="button" aria-label="关闭">×</button>
+    <form id="editor-form" class="editor-body" novalidate>
+      <header class="editor-head">
+        <p class="eyebrow">SUGGEST AN EDIT</p>
+        <h2 id="editor-title">修改形象</h2>
+        <p class="editor-sub">提交后会进入审核队列，通过后才会展示在网站上。请只修改需要改的字段，其余保持原样。</p>
+      </header>
+
+      <fieldset>
+        <legend>角色信息</legend>
+        <div class="form-grid">
+          <label>名称 <input name="c_name" maxlength="30" required></label>
+          <label>别名 <input name="c_alias" maxlength="20"></label>
+          <label class="full">一句话印象 <input name="c_tagline" maxlength="60" required></label>
+          <label class="full">性格设定 <textarea name="c_personality" rows="2" maxlength="300"></textarea></label>
+          <label class="full">身份锚点（外貌，不随服装变化）<textarea name="c_identity" rows="2" maxlength="200" required></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>当前形象 · <span id="editor-variant-name"></span></legend>
+        <div class="form-grid">
+          <label>形象名称 <input name="v_name" maxlength="30" required></label>
+          <label>标签（逗号分隔，第一个决定分类） <input name="v_tags" maxlength="80" required></label>
+          <label class="full">服装与动作描述 <textarea name="v_prompt" rows="3" maxlength="300" required></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>投稿信息</legend>
+        <div class="form-grid">
+          <label>投稿人昵称（可选） <input name="submitter" maxlength="30" placeholder="会显示在投稿 Issue 里"></label>
+          <label>修改说明（可选） <input name="note" maxlength="200" placeholder="为什么这样改"></label>
+        </div>
+        <p class="form-error" id="editor-error" hidden></p>
+      </fieldset>
+
+      <footer class="editor-actions">
+        <button class="btn btn-soft" type="button" id="editor-cancel">取消</button>
+        <button class="btn btn-soft" type="button" id="editor-copy">复制投稿内容</button>
+        <button class="btn btn-soft" type="button" id="editor-direct" hidden>直接保存并发布</button>
+        <button class="btn btn-primary" type="submit" id="editor-submit">提交审核（GitHub Issue）</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="review" class="review" aria-label="投稿审核台">
+    <button class="detail-close" id="review-close" type="button" aria-label="关闭">×</button>
+    <div class="review-body" id="review-body"></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

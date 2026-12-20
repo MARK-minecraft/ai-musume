@@ -1,5 +1,5 @@
 /* AI娘图鉴 Service Worker：离线优先，图片运行时缓存 */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = `ai-musume-${VERSION}`;
 
 const CORE = [
@@ -7,6 +7,7 @@ const CORE = [
   './index.html',
   './assets/styles.css',
   './assets/app.js',
+  './assets/review-core.js',
   './assets/icon.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',

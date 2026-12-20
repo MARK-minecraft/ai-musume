@@ -7,6 +7,10 @@
     "license": "CC BY-NC-SA 4.0",
     "disclaimer": "非官方同人作品，与各厂商无关；角色均为成年人设定，全年龄向。"
   },
+  "limits": {
+    "maxCharacters": 30,
+    "maxReviewItems": 30
+  },
   "stats": {
     "characters": 6,
     "variants": 18,
