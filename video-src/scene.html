@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI娘图鉴 · 介绍视频</title>
+<style>
+  :root{
+    --bg:#f8f3ec; --bg2:#fffaf3; --ink:#2b2118; --muted:#7d6e63;
+    --line:rgba(70,45,20,.13);
+    --brand:#d97757; --brand2:#8b6cf6; --pink:#e879a6;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#fbf6ee 0%,#f6efe6 55%,#f4ecf3 100%)}
+  #bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;pointer-events:none}
+  #orb1{width:1100px;height:1100px;left:-360px;top:-480px;background:radial-gradient(circle,rgba(242,169,139,.55) 0%,rgba(242,169,139,.18) 42%,rgba(242,169,139,0) 68%)}
+  #orb2{width:1150px;height:1150px;right:-420px;top:-120px;background:radial-gradient(circle,rgba(185,166,255,.42) 0%,rgba(185,166,255,.13) 45%,rgba(185,166,255,0) 70%)}
+  #orb3{width:1150px;height:1150px;left:22%;bottom:-700px;background:radial-gradient(circle,rgba(255,212,168,.5) 0%,rgba(255,212,168,.14) 45%,rgba(255,212,168,0) 70%)}
+
+  .scene{position:absolute;inset:0;z-index:2;display:none;opacity:0}
+  .grad{background:linear-gradient(92deg,#d97757 0%,#e879a6 48%,#8b6cf6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grad-warm{background:linear-gradient(92deg,#f6b08e 0%,#f08ab0 50%,#b9a6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{font-size:22px;font-weight:700;letter-spacing:.24em;color:var(--brand);text-transform:uppercase}
+  .eyebrow.light{color:#f3a888}
+  .h2{font-family:var(--serif);font-weight:900;font-size:64px;line-height:1.18;letter-spacing:.01em;color:var(--ink)}
+  .h2.light{color:#f6f0e8}
+  .col-left{position:absolute;left:112px;top:112px;width:580px}
+
+  /* ---------- S1 ---------- */
+  #s1 .s1-left{position:absolute;left:140px;top:230px;width:1020px}
+  .s1-title{margin-top:26px;font-family:var(--serif);font-weight:900;color:var(--ink)}
+  .s1-title .line{display:flex;align-items:baseline;white-space:nowrap}
+  .s1-title .line>span{display:inline-block}
+  #s1-l1{font-size:78px;line-height:1.14;letter-spacing:.015em}
+  .s1-line2{margin-top:-4px}
+  #s1-l2a{font-size:126px;line-height:1.08;letter-spacing:.01em;padding-right:20px}
+  #s1-l2b{font-size:70px;letter-spacing:.015em}
+  .s1-sub{margin-top:32px;font-size:29px;color:var(--muted);letter-spacing:.02em}
+  .s1-sub i{font-style:normal;color:var(--brand);padding:0 6px}
+  .s1-pills{margin-top:40px;display:flex;gap:16px}
+  .chip{display:inline-flex;align-items:center;padding:14px 28px;border-radius:999px;background:rgba(255,253,249,.82);border:1px solid var(--line);font-size:24px;font-weight:600;color:var(--ink);box-shadow:0 10px 26px -16px rgba(90,55,25,.35)}
+  .s1-cards{position:absolute;left:1170px;top:250px;width:640px;height:600px;perspective:1400px}
+  .fan-card{position:absolute;width:232px;height:336px;border-radius:26px;border:6px solid rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 36px 70px -28px rgba(90,55,25,.5);transform-origin:50% 60%}
+  .fan-card .mono{font-family:var(--serif);font-weight:900;font-size:104px;line-height:1}
+  .fan-card .nm{margin-top:16px;font-size:20px;font-weight:700;color:#5d4a3c;letter-spacing:.03em}
+  .fc-k{left:0;top:80px;background:linear-gradient(168deg,#cfc4ff 0%,#f1ecff 62%,#ffffff 100%);color:#6c58d8}
+  .fc-c{left:208px;top:8px;background:linear-gradient(168deg,#f3b89f 0%,#fbe4d6 60%,#fffdf9 100%);color:#d97757}
+  .fc-g{left:418px;top:88px;background:linear-gradient(168deg,#c7c3ff 0%,#e9e8ff 55%,#f6f2ff 100%);color:#7c6cf6}
+  .ring-deco{position:absolute;border-radius:50%;border:1.5px solid rgba(217,119,87,.16);pointer-events:none}
+  .spark{position:absolute;font-size:30px;color:#e2a36d;pointer-events:none}
+
+  /* ---------- S2 ---------- */
+  .s2-stats{display:flex;gap:14px;margin-top:34px}
+  .stat{background:rgba(255,253,249,.78);border:1px solid var(--line);border-radius:20px;padding:14px 20px 12px;box-shadow:0 12px 28px -20px rgba(90,55,25,.4)}
+  .stat b{display:block;font-family:var(--serif);font-weight:900;font-size:46px;line-height:1.05;background:linear-gradient(92deg,#d97757,#e879a6 55%,#8b6cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{display:block;margin-top:4px;font-size:18px;color:var(--muted);font-weight:600}
+  .s2-vendors{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .vchip{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(255,253,249,.8);border:1px solid var(--line);font-size:18px;font-weight:600;color:#4f4137}
+  .vchip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .s2-feats{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+  .feat{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;border:1px solid transparent}
+  .feat .ficon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;background:linear-gradient(135deg,#d97757,#e879a6);flex-shrink:0}
+  .feat b{display:block;font-size:23px;font-weight:700}
+  .feat small{display:block;margin-top:2px;font-size:17px;color:var(--muted)}
+  .browser{position:absolute;left:756px;top:92px;width:1080px;height:900px;border-radius:26px;background:#fffdf9;box-shadow:0 50px 110px -40px rgba(70,40,15,.55),0 0 0 1px rgba(70,45,20,.08);overflow:hidden;transform-origin:50% 40%}
+  .chrome{height:54px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#f3ece3;border-bottom:1px solid var(--line)}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .dot.r{background:#f08a7c}.dot.y{background:#f2c46b}.dot.g{background:#8fd3a2}
+  .urlbar{flex:1;max-width:480px;margin-left:12px;height:32px;border-radius:999px;background:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px;padding:0 14px;font-size:15px;color:#7d6e63;font-weight:500}
+  .urlbar .lock{font-size:9px;color:#6fb58a}
+  .chrome-actions{margin-left:auto;display:flex;gap:8px}
+  .cr{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-weight:600;color:#5d4a3c}
+  .cr.hl{background:#fff;border-color:rgba(217,119,87,.4);color:#b85a3c}
+  .viewport{position:relative;height:846px;overflow:hidden;background:#fbf6ee}
+  #s2-track{position:absolute;left:0;top:0;width:1080px;will-change:transform}
+  #s2-img{display:block;width:1080px;height:auto}
+  .hl-ring{position:absolute;left:152px;top:392px;width:776px;height:104px;border-radius:26px;border:3px solid rgba(217,119,87,.9);box-shadow:0 0 0 6px rgba(217,119,87,.16),0 14px 40px -10px rgba(217,119,87,.4);pointer-events:none}
+  .hl-chip{position:absolute;left:170px;top:326px;padding:10px 20px;border-radius:999px;background:#fffdf9;border:1px solid rgba(217,119,87,.35);box-shadow:0 12px 30px -12px rgba(90,55,25,.4);font-size:19px;font-weight:700;color:#b85a3c}
+
+  /* ---------- S3 ---------- */
+  #s3 .s3-left{position:absolute;left:112px;top:120px;width:566px}
+  .info-card{display:flex;gap:16px;align-items:flex-start;margin-top:18px;padding:18px 20px;border-radius:20px;background:rgba(255,253,249,.86);border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(90,55,25,.4)}
+  .info-card .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;font-weight:700;flex-shrink:0}
+  .ic-a{background:linear-gradient(135deg,#e879a6,#d97757)}
+  .ic-b{background:linear-gradient(135deg,#7f8cf7,#8b6cf6)}
+  .ic-c{background:linear-gradient(135deg,#e8a05c,#d97757)}
+  .info-card b{font-size:21px;font-weight:700;display:block}
+  .info-card b em{font-style:normal;font-size:14px;font-weight:600;color:#8b6cf6;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(139,108,246,.12)}
+  .info-card p{margin-top:6px;font-size:18px;line-height:1.5;color:#5d4a3c}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+  .swatches span{display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:600;color:#4f4137}
+  .swatches i{width:20px;height:20px;border-radius:50%;display:inline-block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .s3-copy-note{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:11px 20px;border-radius:999px;background:rgba(217,119,87,.12);border:1px solid rgba(217,119,87,.32);color:#b55a3c;font-size:20px;font-weight:700}
+  .s3-copy-note span{width:26px;height:26px;border-radius:50%;background:#d97757;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+  #s3-dialog{position:absolute;left:700px;top:150px;width:1150px;height:695px;perspective:2200px}
+  .dialog-card{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#fffdf9;box-shadow:0 50px 110px -40px rgba(70,40,15,.55),0 0 0 1px rgba(70,45,20,.08);transform-origin:70% 56%}
+  .dialog-card>img{display:block;width:100%;height:100%;object-fit:cover}
+  .prompt-hl{position:absolute;left:43.55%;top:42.0%;width:54.0%;height:29.0%;border-radius:16px;border:3px solid rgba(217,119,87,.95);box-shadow:0 0 0 7px rgba(217,119,87,.16),0 10px 40px -8px rgba(217,119,87,.45);pointer-events:none}
+  .cursor{position:absolute;width:38px;height:38px;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.28));z-index:9}
+  .click-ripple{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid rgba(217,119,87,.9);pointer-events:none;z-index:8}
+  .copy-toast{position:absolute;right:26px;top:-26px;display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:#2f8f5b;color:#fff;font-size:22px;font-weight:700;box-shadow:0 18px 40px -14px rgba(47,143,91,.6);z-index:12;white-space:nowrap}
+
+  /* ---------- S4 ---------- */
+  #s4 .s4-head{position:absolute;left:112px;top:78px}
+  #s4 .s4-head .h2{margin-top:12px;font-size:60px}
+  .s4-layers{position:absolute;left:112px;top:264px;width:1030px}
+  .layer{display:flex;align-items:center;gap:22px;height:122px;padding:0 26px;border-radius:22px;background:rgba(255,253,249,.88);border:1px solid var(--line);border-left:6px solid var(--lc);box-shadow:0 16px 36px -24px rgba(90,55,25,.45)}
+  .lbadge{width:100px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:var(--lc);background:color-mix(in srgb,var(--lc) 13%,white);flex-shrink:0}
+  .lbody{flex:1;min-width:0}
+  .lbody b{display:block;font-size:18px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+  .lbody p{margin-top:5px;font-size:25px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .ltag{font-size:16px;font-weight:700;padding:6px 13px;border-radius:999px;color:var(--lc);border:1px solid color-mix(in srgb,var(--lc) 35%,white);background:rgba(255,255,255,.7);flex-shrink:0}
+  .plus{height:34px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#b9a79a}
+  .equals{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .equals>span{font-size:30px;font-weight:800;color:#b9a79a;padding-left:8px}
+  .final-bar{position:relative;flex:1;height:86px;border-radius:24px;display:flex;align-items:center;gap:20px;padding:0 28px;background:linear-gradient(100deg,#d97757 0%,#e879a6 48%,#8b6cf6 100%);color:#fff;box-shadow:0 22px 46px -18px rgba(190,100,130,.65);overflow:hidden}
+  .final-bar .ftext{font-family:var(--serif);font-size:31px;font-weight:900;letter-spacing:.03em;position:relative;z-index:2}
+  .final-bar .fsub{font-size:18px;font-weight:600;opacity:.9;position:relative;z-index:2}
+  .final-bar .fcopy{margin-left:auto;padding:10px 22px;border-radius:999px;background:#fff;color:#c25f42;font-size:19px;font-weight:800;position:relative;z-index:2}
+  #s4-shine{position:absolute;top:-40px;left:0;width:120px;height:170px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0));transform:skewX(-18deg)}
+  .s4-right{position:absolute;left:1206px;top:118px;width:650px;height:900px}
+  .s4-caption{font-family:var(--serif);font-weight:900;font-size:42px;line-height:1.38;color:var(--ink)}
+  .s4-cards{position:relative;margin-top:44px;width:640px;height:470px}
+  .mini-card{position:absolute;width:190px;height:264px;border-radius:22px;border:1.5px dashed rgba(217,119,87,.45);background:linear-gradient(178deg,#f8cfbf 0%,#fce9de 45%,#fffdf9 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 24px 50px -24px rgba(110,60,30,.45);transform-origin:50% 85%}
+  .mini-card .mono{font-family:var(--serif);font-weight:900;font-size:78px;line-height:1;color:#d97757}
+  .mini-card .nm{margin-top:14px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(217,119,87,.25);font-size:18px;font-weight:700;color:#6b4a37}
+
+  /* ---------- S5 ---------- */
+  #s5 .col-left{top:118px;width:520px}
+  #s5 .h2{margin-top:12px}
+  .steps{margin-top:38px;display:flex;flex-direction:column;gap:16px}
+  .step{display:flex;align-items:center;gap:18px;padding:17px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,253,249,.55)}
+  .snum{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:900;color:#9b8a7e;background:rgba(255,255,255,.85);border:1.5px solid var(--line);flex-shrink:0}
+  .step b{display:block;font-size:25px;font-weight:800}
+  .step p{margin-top:3px;font-size:17px;color:var(--muted);line-height:1.4}
+  .s5-badge{margin-top:28px;display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:rgba(139,108,246,.1);border:1px solid rgba(139,108,246,.28);font-size:18px;font-weight:600;color:#5b46b8}
+  .s5-badge b{font-weight:800}
+  #s5-stage{position:absolute;left:640px;top:74px;width:1220px;height:930px}
+  .s5-panel{position:absolute;inset:0;opacity:0;visibility:hidden}
+  .win-label{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:#fffdf9;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(90,55,25,.4);font-size:19px;font-weight:800;color:#6b5648}
+  .win-label.accent{background:linear-gradient(95deg,#d97757,#e879a6);color:#fff;border:0}
+  .form-card{position:absolute;border-radius:26px;overflow:hidden;background:#fffdf9;box-shadow:0 40px 90px -36px rgba(70,40,15,.55),0 0 0 1px rgba(70,45,20,.08)}
+  .form-card img{display:block;width:100%;height:100%;object-fit:cover}
+  #s5-p1 .edit{left:0;top:104px;width:510px;height:652px}
+  #s5-p1 .creator{left:536px;top:56px;width:486px;height:772px}
+  #s5-lbl-edit{position:absolute;left:14px;top:48px;z-index:3}
+  #s5-lbl-new{position:absolute;left:552px;top:4px;z-index:3}
+  #s5-p1 .creator{box-shadow:0 50px 100px -36px rgba(190,100,70,.6),0 0 0 2px rgba(217,119,87,.35)}
+  .s5-win{position:absolute;left:86px;top:0;width:952px;border-radius:26px;background:#fffdf9;overflow:hidden;box-shadow:0 46px 100px -38px rgba(70,40,15,.55),0 0 0 1px rgba(70,45,20,.08)}
+  .chrome.small{height:50px}
+  .chrome.small .cr{font-size:14px}
+  .p2-body{position:relative;width:952px;line-height:0}
+  #s5-review-img{display:block;width:952px;height:auto}
+  .p2-hl{position:absolute;left:0.9%;top:91.5%;width:10.9%;height:5.1%;border-radius:999px;border:3px solid rgba(217,119,87,.95);box-shadow:0 0 0 7px rgba(217,119,87,.18),0 0 34px rgba(217,119,87,.55);pointer-events:none}
+  #s5-success{position:absolute;right:8px;top:-52px;display:flex;align-items:center;gap:14px;padding:16px 26px 16px 18px;border-radius:22px;background:#2f8f5b;color:#fff;box-shadow:0 24px 50px -16px rgba(47,143,91,.6);z-index:12;white-space:nowrap}
+  #s5-success .ok{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+  #s5-success b{display:block;font-size:22px;font-weight:800}
+  #s5-success small{display:block;margin-top:2px;font-size:15px;opacity:.88}
+  .flow{position:absolute;left:0;top:128px;width:1200px;padding:44px 46px 38px;border-radius:32px;background:rgba(255,253,249,.9);border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(70,40,15,.5)}
+  .flow-title{font-family:var(--serif);font-size:36px;font-weight:900;text-align:center}
+  .flow-row{display:flex;align-items:center;justify-content:space-between;margin-top:44px}
+  .fnode{width:184px;padding:22px 12px 20px;border-radius:22px;background:#fff;border:1px solid var(--line);text-align:center;box-shadow:0 14px 30px -20px rgba(90,55,25,.4)}
+  .fnode span{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(135deg,#d97757,#e879a6)}
+  .fnode[data-n="1"] span{background:linear-gradient(135deg,#2f8f5b,#57b97e)}
+  .fnode[data-n="2"] span{background:linear-gradient(135deg,#5b6cf0,#8b6cf6)}
+  .fnode[data-n="3"] span{background:linear-gradient(135deg,#d9a441,#e8b95c)}
+  .fnode[data-n="4"] span{background:linear-gradient(135deg,#d97757,#8b6cf6)}
+  .fnode b{display:block;font-size:19px;font-weight:800}
+  .fnode small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+  .farrow{font-size:26px;font-weight:800;color:#c7b3a3}
+  .flow-foot{margin-top:34px;text-align:center;font-size:19px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+
+  /* ---------- S6 ---------- */
+  #s6{z-index:3}
+  .s6-bg{position:absolute;inset:0;background:linear-gradient(135deg,#181320 0%,#14111a 50%,#1b1424 100%);overflow:hidden}
+  .s6-glow{position:absolute;border-radius:50%}
+  #g6a{width:1100px;height:1100px;left:-300px;top:-420px;background:radial-gradient(circle,rgba(217,119,87,.32) 0%,rgba(217,119,87,.08) 45%,rgba(217,119,87,0) 70%)}
+  #g6b{width:1200px;height:1200px;right:-380px;bottom:-520px;background:radial-gradient(circle,rgba(139,108,246,.36) 0%,rgba(139,108,246,.09) 45%,rgba(139,108,246,0) 70%)}
+  #s6 .s6-left{position:absolute;left:112px;top:170px;width:700px}
+  #s6 .h2{margin-top:16px;font-size:72px}
+  .s6-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;width:708px}
+  .dchip{padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#f1ebe3;font-size:18px;font-weight:600;white-space:nowrap}
+  .install-row{position:relative;margin-top:44px;height:78px;width:520px}
+  .install-btn{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:12px;padding:17px 38px;border-radius:20px;background:linear-gradient(95deg,#d97757,#e879a6);color:#fff;font-size:25px;font-weight:800;box-shadow:0 22px 46px -16px rgba(217,119,87,.65)}
+  .install-btn span{font-size:26px}
+  .install-ok{position:absolute;left:0;top:4px;display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:20px;background:rgba(47,143,91,.2);border:1px solid rgba(98,205,140,.55);color:#8ce3ad;font-size:24px;font-weight:800}
+  .install-ok b{width:30px;height:30px;border-radius:50%;background:#2f8f5b;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+  #s6-cursor{position:absolute;left:240px;top:22px}
+  #s6-win{position:absolute;left:824px;top:146px;width:1024px;border-radius:26px;background:#1c1824;border:1px solid rgba(255,255,255,.12);box-shadow:0 60px 120px -40px rgba(0,0,0,.85);overflow:hidden;transform-origin:50% 40%}
+  .app-bar{height:60px;display:flex;align-items:center;gap:12px;padding:0 20px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08)}
+  .app-ic{width:34px;height:34px;border-radius:10px}
+  .app-title{color:#f3ede6;font-size:19px;font-weight:800;letter-spacing:.03em}
+  .app-title small{font-weight:500;color:#a79c93;font-size:14px;margin-left:6px;letter-spacing:.08em}
+  .app-pill{margin-left:auto;color:#a79c93;font-size:16px;letter-spacing:.16em}
+  .app-body{line-height:0}
+  .app-body img{display:block;width:1024px;height:auto}
+  .offline-pill{position:absolute;left:-34px;bottom:44px;display:flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:#232030;border:1px solid rgba(255,255,255,.16);color:#f1ebe3;font-size:21px;font-weight:700;box-shadow:0 22px 50px -16px rgba(0,0,0,.7)}
+  .offline-pill i{width:12px;height:12px;border-radius:50%;background:#5fd48c;box-shadow:0 0 12px #5fd48c;display:inline-block}
+
+  /* ---------- S7 ---------- */
+  #s7{z-index:4}
+  .s7-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:122px;text-align:center}
+  .s7-icon{width:124px;height:124px;border-radius:30px;box-shadow:0 30px 60px -20px rgba(190,100,70,.55)}
+  .s7-title{margin-top:24px;font-family:var(--serif);font-weight:900;font-size:118px;line-height:1.1;letter-spacing:.04em;color:var(--ink)}
+  .s7-en{margin-top:12px;font-size:22px;font-weight:700;letter-spacing:.3em;color:var(--muted)}
+  .s7-tag{margin-top:24px;font-family:var(--serif);font-size:34px;font-weight:700;color:#5d4a3c;letter-spacing:.04em}
+  .s7-url{margin-top:34px;display:inline-flex;align-items:center;gap:14px;padding:20px 42px;border-radius:999px;background:linear-gradient(#fffdf9,#fffdf9) padding-box,linear-gradient(95deg,#d97757,#e879a6,#8b6cf6) border-box;border:3px solid transparent;box-shadow:0 26px 56px -22px rgba(160,90,60,.5);font-size:34px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+  .s7-url .uic{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#d97757,#8b6cf6);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:21px}
+  .s7-gh{margin-top:18px;font-size:22px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+  .s7-note{margin-top:30px;font-family:var(--serif);font-size:38px;font-weight:900;background:linear-gradient(92deg,#d97757,#e879a6 55%,#8b6cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .s7-legal{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:17px;color:#9b8a7e;letter-spacing:.06em}
+  .s7-fan{position:absolute;width:170px;height:240px;border-radius:22px;border:5px solid rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:78px;box-shadow:0 30px 60px -26px rgba(90,55,25,.45)}
+  .s7-fan-l{left:120px;top:520px;background:linear-gradient(165deg,#cfc4ff,#f1ecff);color:#6c58d8;transform:rotate(-12deg)}
+  .s7-fan-r{right:120px;top:520px;background:linear-gradient(165deg,#c7c3ff,#e9e8ff);color:#7c6cf6;transform:rotate(12deg)}
+
+  #endfade{position:absolute;inset:0;z-index:30;background:#f8f3ec;opacity:0;pointer-events:none}
+  #debug{position:fixed;left:8px;top:8px;z-index:99;font:14px monospace;background:#000;color:#0f0;padding:2px 6px;display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg">
+    <div class="orb" id="orb1"></div>
+    <div class="orb" id="orb2"></div>
+    <div class="orb" id="orb3"></div>
+  </div>
+
+  <!-- ============ S1 ============ -->
+  <section class="scene" id="s1">
+    <div class="ring-deco" id="ring1" style="width:560px;height:560px;left:1150px;top:170px"></div>
+    <div class="ring-deco" id="ring2" style="width:820px;height:820px;left:1020px;top:40px"></div>
+    <div class="s1-left">
+      <p class="eyebrow" id="s1-eyebrow">AI MUSUME · 同人设定集</p>
+      <h1 class="s1-title">
+        <span class="line"><span id="s1-l1">把各家 AI 的</span></span>
+        <span class="line s1-line2"><span class="grad" id="s1-l2a">少女形象</span><span id="s1-l2b">收进一本图鉴</span></span>
+      </h1>
+      <p class="s1-sub" id="s1-sub">统一的提示词分层模板 <i>·</i> 可安装到桌面的离线图鉴</p>
+      <div class="s1-pills" id="s1-pills">
+        <span class="chip">6 位 AI 娘</span><span class="chip">18 套形象</span><span class="chip">4 种画风</span>
+      </div>
+    </div>
+    <div class="s1-cards">
+      <div class="fan-card fc-k" id="fan-k"><span class="mono">K</span><span class="nm">Kimi 娘</span></div>
+      <div class="fan-card fc-c" id="fan-c"><span class="mono">C</span><span class="nm">Claude 娘</span></div>
+      <div class="fan-card fc-g" id="fan-g"><span class="mono">G</span><span class="nm">Gemini 娘</span></div>
+    </div>
+    <div class="spark" id="sp1" style="left:1090px;top:230px">✦</div>
+    <div class="spark" id="sp2" style="left:1770px;top:210px;font-size:24px">✦</div>
+    <div class="spark" id="sp3" style="left:1740px;top:840px;color:#b9a6ff">✦</div>
+  </section>
+
+  <!-- ============ S2 ============ -->
+  <section class="scene" id="s2">
+    <div class="col-left" id="s2-left">
+      <p class="eyebrow" id="s2-eyebrow">01 · 收录与浏览</p>
+      <h2 class="h2" id="s2-h2" style="margin-top:12px">六位 AI 娘<br><span class="grad">十八套形象</span></h2>
+      <div class="s2-stats">
+        <div class="stat" id="s2-stat1"><b>6</b><span>位 AI 娘</span></div>
+        <div class="stat" id="s2-stat2"><b>18</b><span>套形象</span></div>
+        <div class="stat" id="s2-stat3"><b>4</b><span>种画风</span></div>
+      </div>
+      <div class="s2-vendors" id="s2-vendors">
+        <span class="vchip" style="--c:#d97757">Anthropic</span>
+        <span class="vchip" style="--c:#4d6bfe">深度求索</span>
+        <span class="vchip" style="--c:#f06a9a">字节跳动</span>
+        <span class="vchip" style="--c:#7c6cf6">月之暗面</span>
+        <span class="vchip" style="--c:#10a37f">OpenAI</span>
+        <span class="vchip" style="--c:#4285f4">Google</span>
+      </div>
+      <div class="s2-feats">
+        <div class="feat" id="s2-f1"><span class="ficon">⌕</span><div><b>按厂商 · 服装 · 画风筛选</b><small>也能只看我的收藏</small></div></div>
+        <div class="feat" id="s2-f2"><span class="ficon">✦</span><div><b>一键随机抽卡</b><small>选择困难？交给手气</small></div></div>
+        <div class="feat" id="s2-f3"><span class="ficon">♡</span><div><b>收藏喜欢的形象</b><small>本地保存，随时回看</small></div></div>
+      </div>
+    </div>
+    <div class="browser" id="s2-browser">
+      <div class="chrome">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="urlbar"><span class="lock">●</span> mark-minecraft.github.io/ai-musume</div>
+        <div class="chrome-actions"><span class="cr">审核台</span><span class="cr hl">✦ 随机抽卡</span><span class="cr">☾</span></div>
+      </div>
+      <div class="viewport">
+        <div id="s2-track">
+          <img src="shots/home-tall.png" id="s2-img" alt="">
+          <div class="hl-ring" id="s2-ring"></div>
+          <div class="hl-chip" id="s2-chip">按厂商 · 服装 · 画风自由筛选</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S3 ============ -->
+  <section class="scene" id="s3">
+    <div class="s3-left" id="s3-left">
+      <p class="eyebrow" id="s3-eyebrow">02 · 设定与详情</p>
+      <h2 class="h2" id="s3-h2" style="margin-top:12px">点开一套形象<br>设定<span class="grad">一目了然</span></h2>
+      <div class="info-card" id="s3-c1">
+        <span class="ic ic-a">性</span>
+        <div><b>性格设定</b><p>温柔沉稳的文学少女 · 说话慢条斯理，偶尔爱引用诗句</p></div>
+      </div>
+      <div class="info-card" id="s3-c2">
+        <span class="ic ic-b">貌</span>
+        <div><b>外貌锚点 <em>身份层 · 所有形象共用</em></b><p>成年女性 · 暖棕色长卷发 · 琥珀色眼睛</p></div>
+      </div>
+      <div class="info-card" id="s3-c3">
+        <span class="ic ic-c">色</span>
+        <div><b>品牌配色</b>
+          <div class="swatches">
+            <span><i style="background:#D97757"></i>陶土橙 #D97757</span>
+            <span><i style="background:#F5EFE6;box-shadow:inset 0 0 0 1px #d8cdc2"></i>米白 #F5EFE6</span>
+            <span><i style="background:#8B5E3C"></i>暖棕 #8B5E3C</span>
+          </div>
+        </div>
+      </div>
+      <div class="s3-copy-note" id="s3-note"><span>✓</span> 完整提示词 · 一键复制</div>
+    </div>
+    <div id="s3-dialog">
+      <div class="dialog-card" id="s3-card">
+        <img src="shots/detail-dialog.png" alt="">
+        <div class="prompt-hl" id="s3-hl"></div>
+        <div class="click-ripple" id="s3-ripple" style="left:92.2%;top:46.0%"></div>
+        <div class="cursor" id="s3-cursor"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M4 2 L4 19 L9 14.5 L12.5 22 L15.5 20.6 L12 13.4 L19 13.2 Z" fill="#fff" stroke="#2b2118" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="copy-toast" id="s3-toast">✓ 已复制完整提示词</div>
+    </div>
+  </section>
+
+  <!-- ============ S4 ============ -->
+  <section class="scene" id="s4">
+    <div class="s4-head">
+      <p class="eyebrow" id="s4-eyebrow">03 · 提示词分层</p>
+      <h2 class="h2" id="s4-h2">三层提示词，<span class="grad">拼出同一个人</span></h2>
+    </div>
+    <div class="s4-layers">
+      <div class="layer" id="s4-l1" style="--lc:#5b6cf0">
+        <span class="lbadge">身份层</span>
+        <div class="lbody"><b>外貌锚点 · 固定不变</b><p>成年女性 · 暖棕色长卷发 · 琥珀色眼睛</p></div>
+        <span class="ltag">不变</span>
+      </div>
+      <div class="plus" id="s4-plus1">＋</div>
+      <div class="layer" id="s4-l2" style="--lc:#d97757">
+        <span class="lbadge">形象层</span>
+        <div class="lbody"><b>服装与动作 · 可切换</b><p id="s4-switch">基础装：米色针织开衫，围着陶土橙色围巾</p></div>
+        <span class="ltag">可换</span>
+      </div>
+      <div class="plus" id="s4-plus2">＋</div>
+      <div class="layer" id="s4-l3" style="--lc:#8b6cf6">
+        <span class="lbadge">画风层</span>
+        <div class="lbody"><b>统一画风 · 风格模板</b><p>日系清爽二次元插画 · 干净线条 · 赛璐璐上色</p></div>
+        <span class="ltag">统一</span>
+      </div>
+      <div class="equals" id="s4-eq">
+        <span>＝</span>
+        <div class="final-bar">
+          <span id="s4-shine"></span>
+          <span class="ftext">完整提示词</span>
+          <span class="fsub">身份层 + 形象层 + 画风层 + 全年龄向</span>
+          <span class="fcopy">一键复制</span>
+        </div>
+      </div>
+    </div>
+    <div class="s4-right">
+      <p class="s4-caption" id="s4-cap">换了服装，<br>还是<span class="grad">同一个人</span></p>
+      <div class="s4-cards">
+        <div class="mini-card" id="mc0"><span class="mono">C</span><span class="nm">基础装</span></div>
+        <div class="mini-card" id="mc1"><span class="mono">C</span><span class="nm">JK 制服</span></div>
+        <div class="mini-card" id="mc2"><span class="mono">C</span><span class="nm">咖啡店店员</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S5 ============ -->
+  <section class="scene" id="s5">
+    <div class="col-left" id="s5-left">
+      <p class="eyebrow" id="s5-eyebrow">04 · 一起完善图鉴</p>
+      <h2 class="h2" id="s5-h2">你也能<span class="grad">参与设定</span></h2>
+      <div class="steps">
+        <div class="step" id="s5-st1"><span class="snum">1</span><div><b>填表投稿</b><p>修改已有形象，或新增一位 AI 娘</p></div></div>
+        <div class="step" id="s5-st2"><span class="snum">2</span><div><b>审核台对比</b><p>逐字段 diff，确认后再发布</p></div></div>
+        <div class="step" id="s5-st3"><span class="snum">3</span><div><b>通过并发布</b><p>自动创建文件，网站自动更新</p></div></div>
+      </div>
+      <div class="s5-badge" id="s5-badge">最多收录 <b>120</b> 位 AI 娘 · 单次审核 <b>30</b> 条</div>
+    </div>
+    <div id="s5-stage">
+      <div class="s5-panel" id="s5-p1">
+        <div class="win-label" id="s5-lbl-edit">✎ 修改已有形象</div>
+        <div class="form-card edit" id="s5-edit"><img src="shots/edit-dialog.png" alt=""></div>
+        <div class="win-label accent" id="s5-lbl-new">＋ 新增角色</div>
+        <div class="form-card creator" id="s5-creator"><img src="shots/creator-dialog.png" alt=""></div>
+      </div>
+      <div class="s5-panel" id="s5-p2">
+        <div class="s5-win" id="s5-win2">
+          <div class="chrome small">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="urlbar"><span class="lock">●</span> 投稿审核台 · 新增角色 #126</div>
+            <div class="chrome-actions"><span class="cr">3 条待审核</span><span class="cr">6 / 120 已收录</span></div>
+          </div>
+          <div class="p2-body">
+            <img src="shots/review-card.png" id="s5-review-img" alt="">
+            <div class="p2-hl" id="s5-btn-hl"></div>
+            <div class="click-ripple" id="s5-ripple" style="left:6.2%;top:94.0%"></div>
+            <div class="cursor" id="s5-cursor"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M4 2 L4 19 L9 14.5 L12.5 22 L15.5 20.6 L12 13.4 L19 13.2 Z" fill="#fff" stroke="#2b2118" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div id="s5-success"><span class="ok">✓</span><div><b>已通过并发布</b><small>已创建 characters/qwen.json · Issue 已关闭</small></div></div>
+      </div>
+      <div class="s5-panel" id="s5-p3">
+        <div class="flow" id="s5-flow">
+          <div class="flow-title" id="s5-flow-title">GitHub Actions 自动更新</div>
+          <div class="flow-row">
+            <div class="fnode" data-n="0"><span>G</span><b>GitHub Issue</b><small>访客投稿</small></div>
+            <div class="farrow">→</div>
+            <div class="fnode" data-n="1"><span>✓</span><b>审核台通过</b><small>逐字段确认</small></div>
+            <div class="farrow">→</div>
+            <div class="fnode" data-n="2"><span>{ }</span><b>characters/*.json</b><small>写入 main 分支</small></div>
+            <div class="farrow">→</div>
+            <div class="fnode" data-n="3"><span>⚙</span><b>重建清单</b><small>校验并生成</small></div>
+            <div class="farrow">→</div>
+            <div class="fnode" data-n="4"><span>▲</span><b>Pages 上线</b><small>约 1 分钟生效</small></div>
+          </div>
+          <div class="flow-foot" id="s5-flow-foot">全程无需服务器 · 浏览器直连 GitHub API</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S6 ============ -->
+  <section class="scene" id="s6">
+    <div class="s6-bg">
+      <div class="s6-glow" id="g6a"></div>
+      <div class="s6-glow" id="g6b"></div>
+    </div>
+    <div class="s6-left">
+      <p class="eyebrow light" id="s6-eyebrow">05 · 离线可用</p>
+      <h2 class="h2 light" id="s6-h2">装进桌面，<br><span class="grad-warm">断网也能看</span></h2>
+      <div class="s6-chips" id="s6-chips">
+        <span class="dchip">纯静态 HTML / CSS / JS</span>
+        <span class="dchip">零第三方依赖</span>
+        <span class="dchip">PWA 离线缓存</span>
+        <span class="dchip">深浅双主题</span>
+      </div>
+      <div class="install-row">
+        <div class="install-btn" id="s6-install"><span>⤓</span> 安装应用</div>
+        <div class="install-ok" id="s6-ok"><b>✓</b> 已安装到桌面</div>
+        <div class="cursor" id="s6-cursor"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M4 2 L4 19 L9 14.5 L12.5 22 L15.5 20.6 L12 13.4 L19 13.2 Z" fill="#fff" stroke="#2b2118" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div id="s6-win">
+      <div class="app-bar">
+        <img src="../assets/icon.svg" class="app-ic" alt="">
+        <span class="app-title">AI娘图鉴 <small>ai-musume</small></span>
+        <span class="app-pill">— □ ×</span>
+      </div>
+      <div class="app-body"><img src="shots/home-dark.png" alt=""></div>
+      <div class="offline-pill" id="s6-offline"><i></i> 离线可用 · 缓存已就绪</div>
+    </div>
+  </section>
+
+  <!-- ============ S7 ============ -->
+  <section class="scene" id="s7">
+    <div class="s7-fan s7-fan-l" id="s7-fl"><span>K</span></div>
+    <div class="s7-fan s7-fan-r" id="s7-fr"><span>G</span></div>
+    <div class="spark" id="sp7a" style="left:330px;top:210px">✦</div>
+    <div class="spark" id="sp7b" style="left:1560px;top:260px;color:#b9a6ff;font-size:24px">✦</div>
+    <div class="s7-wrap">
+      <img src="../assets/icon.svg" class="s7-icon" id="s7-icon" alt="">
+      <h1 class="s7-title" id="s7-title">AI娘图鉴</h1>
+      <p class="s7-en" id="s7-en">AI MUSUME · 各家 AI 同人拟人设定集</p>
+      <p class="s7-tag" id="s7-tag">一本持续生长的 AI 娘设定集</p>
+      <div class="s7-url" id="s7-url"><span class="uic">⌘</span> mark-minecraft.github.io/ai-musume</div>
+      <p class="s7-gh" id="s7-gh">GitHub · MARK-minecraft/ai-musume</p>
+      <p class="s7-note" id="s7-note">欢迎来收录你心中的 AI 娘</p>
+      <p class="s7-legal" id="s7-legal">非官方同人作品 · 全年龄向 · CC BY-NC-SA 4.0</p>
+    </div>
+  </section>
+
+  <div id="endfade"></div>
+</div>
+<div id="debug">t=0</div>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (a, b, p) => a + (b - a) * p;
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  outQuint: p => 1 - Math.pow(1 - p, 5),
+  inOut: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  in: p => p * p * p,
+  back: p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+  sine: p => 0.5 - 0.5 * Math.cos(Math.PI * p)
+};
+const sceneEls = {};
+['s1','s2','s3','s4','s5','s6','s7'].forEach(id => sceneEls[id] = $('#' + id));
+const activeScene = { id: null };
+const cache = {};
+const el = id => cache[id] || (cache[id] = $('#' + id));
+
+function showScene(id, on) {
+  if (on) {
+    if (activeScene.id !== id) {
+      if (activeScene.id) sceneEls[activeScene.id].style.display = 'none';
+      sceneEls[id].style.display = 'block';
+      activeScene.id = id;
+    }
+    sceneEls[id].style.visibility = 'visible';
+  }
+}
+function hideAllExcept(id) {
+  for (const k in sceneEls) if (k !== id) { sceneEls[k].style.display = 'none'; sceneEls[k].style.visibility = 'hidden'; }
+  if (activeScene.id !== id) {
+    sceneEls[id].style.display = 'block';
+    sceneEls[id].style.visibility = 'visible';
+    activeScene.id = id;
+  }
+}
+function put(node, { x = 0, y = 0, s = 1, sx, sy, r = 0, o = 1 }) {
+  node.style.opacity = o;
+  node.style.transform = `translate(${x}px, ${y}px) scale(${sx ?? s}, ${sy ?? s}) rotate(${r}deg)`;
+  node.style.visibility = o <= 0.002 ? 'hidden' : 'visible';
+}
+function reveal(node, t, t0, dur, { x = 0, y = 26, s = 1, r = 0, ease = E.out } = {}) {
+  if (t < t0) { put(node, { x, y, s, r, o: 0 }); return 0; }
+  const raw = seg(t, t0, t0 + dur);
+  const p = ease(raw);
+  put(node, { x: x * (1 - p), y: y * (1 - p), s: s + (1 - s) * (1 - p), r: r * (1 - p), o: Math.min(1, raw * 2.2) });
+  return p;
+}
+function windowW(t, a, b, fadeIn = 0.28, fadeOut = 0.28) {
+  return seg(t, a, a + fadeIn) * (1 - seg(t, b - fadeOut, b));
+}
+function sparkle(node, t, phase, base = 0.75) {
+  const v = 0.5 + 0.5 * Math.sin(t * 2.6 + phase);
+  node.style.opacity = 0.15 + v * 0.75;
+  node.style.transform = `scale(${0.8 + v * 0.4}) rotate(${v * 18}deg)`;
+  node.style.visibility = 'visible';
+}
+
+/* ============================ S1 (0 – 5.2) ============================ */
+function s1(t) {
+  const root = el('s1');
+  hideAllExcept('s1');
+  const outP = E.inOut(seg(t, 4.72, 5.2));
+  root.style.opacity = 1 - outP;
+  root.style.transform = `translateY(${-26 * outP}px) scale(${1 - 0.025 * outP})`;
+
+  reveal(el('s1-eyebrow'), t, 0.12, 0.5, { y: 16 });
+  reveal(el('s1-l1'), t, 0.25, 0.62, { y: 42 });
+  reveal(el('s1-l2a'), t, 0.42, 0.72, { y: 50 });
+  reveal(el('s1-l2b'), t, 0.6, 0.7, { y: 34 });
+  reveal(el('s1-sub'), t, 0.95, 0.55, { y: 18 });
+  $$('#s1-pills .chip').forEach((c, i) => reveal(c, t, 1.12 + i * 0.13, 0.45, { y: 18, s: 0.88, ease: E.back }));
+
+  const fans = [
+    { id: 'fan-k', x: 0, y: 76, r: -14, ph: 0.4, t0: 0.34, z: 1 },
+    { id: 'fan-c', x: 208, y: 4, r: 2, ph: 1.9, t0: 0.5, z: 3 },
+    { id: 'fan-g', x: 416, y: 84, r: 14, ph: 3.3, t0: 0.66, z: 2 }
+  ];
+  for (const f of fans) {
+    const node = el(f.id);
+    const raw = seg(t, f.t0, f.t0 + 0.85);
+    const p = E.back(raw);
+    const fl = Math.sin(t * 1.25 + f.ph) * 9;
+    const ro = Math.sin(t * 1.05 + f.ph) * 1.9;
+    node.style.opacity = Math.min(1, raw * 2.4);
+    node.style.zIndex = f.z;
+    node.style.transform = `translate(${f.x + (1 - p) * 56}px, ${f.y + (1 - p) * 54 + fl}px) rotate(${f.r + ro + (1 - p) * 20}deg) scale(${0.68 + 0.32 * p})`;
+  }
+  // 装饰圆环 & 星点
+  el('ring1').style.transform = `rotate(${t * 5}deg)`;
+  el('ring2').style.transform = `rotate(${-t * 3}deg)`;
+  sparkle(el('sp1'), t, 0.2);
+  sparkle(el('sp2'), t, 1.7);
+  sparkle(el('sp3'), t, 3.1);
+}
+
+/* ============================ S2 (5.2 – 15.4) ============================ */
+function s2(t) {
+  const root = el('s2');
+  hideAllExcept('s2');
+  const enter = seg(t, 5.18, 5.6);
+  const exitP = E.inOut(seg(t, 14.96, 15.36));
+  root.style.opacity = Math.min(1, enter * 2) * (1 - exitP);
+  root.style.transform = `translateX(${-46 * exitP}px)`;
+  root.style.visibility = root.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  reveal(el('s2-eyebrow'), t, 5.26, 0.5, { y: 16 });
+  reveal(el('s2-h2'), t, 5.34, 0.6, { y: 30 });
+  ['s2-stat1', 's2-stat2', 's2-stat3'].forEach((id, i) => reveal(el(id), t, 5.82 + i * 0.15, 0.5, { y: 22, s: 0.86, ease: E.back }));
+  $$('#s2-vendors .vchip').forEach((c, i) => reveal(c, t, 7.0 + i * 0.085, 0.42, { y: 14, s: 0.88, ease: E.back }));
+
+  const w1 = windowW(t, 8.85, 11.0, 0.28, 0.25);
+  const w2 = windowW(t, 11.0, 12.75, 0.25, 0.25);
+  const w3 = windowW(t, 12.75, 14.9, 0.25, 0.3);
+  const ws = [w1, w2, w3];
+  ['s2-f1', 's2-f2', 's2-f3'].forEach((id, i) => {
+    const node = el(id);
+    const rv = reveal(node, t, 7.45 + i * 0.1, 0.45, { y: 18 });
+    const w = ws[i];
+    node.style.opacity = Math.min(1, rv * 1.2) * (0.36 + 0.64 * w);
+    node.style.transform = `translate(${8 * w}px, ${18 * (1 - rv)}px) scale(${1 + 0.02 * w})`;
+    node.style.background = `rgba(255,253,249,${0.86 * w})`;
+    node.style.borderColor = `rgba(217,119,87,${0.42 * w})`;
+    node.style.boxShadow = `0 ${18 * w}px ${42 * w}px -${22 * w}px rgba(90,55,25,${0.45 * w})`;
+    const ic = node.querySelector('.ficon');
+    ic.style.transform = `scale(${1 + 0.1 * w})`;
+  });
+
+  // 浏览器窗口
+  const browser = el('s2-browser');
+  const bp = seg(t, 5.24, 6.12);
+  const be = E.outQuint(bp);
+  browser.style.opacity = Math.min(1, bp * 2.5);
+  browser.style.transform = `translate(${(1 - be) * 150}px, ${(1 - be) * 24}px) perspective(2200px) rotateY(${-4 * be}deg) rotateX(${1.2 * be}deg) scale(${0.93 + 0.07 * be})`;
+  browser.style.visibility = browser.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  // 图片缓慢滚动：先看首页，再滑到筛选区与卡片
+  const scrollP = E.inOut(seg(t, 8.5, 10.75));
+  const drift = seg(t, 10.75, 14.95);
+  const sy = -236 * scrollP - 10 * drift;
+  el('s2-track').style.transform = `translateY(${sy}px)`;
+
+  const ringO = seg(t, 8.88, 9.3) * (1 - seg(t, 13.7, 14.2));
+  const ring = el('s2-ring');
+  ring.style.opacity = ringO;
+  ring.style.transform = `scale(${1 + 0.012 * Math.sin(t * 5.2)})`;
+  const chip = el('s2-chip');
+  chip.style.opacity = seg(t, 9.15, 9.55) * (1 - seg(t, 13.6, 14.1));
+  chip.style.transform = `translateY(${(1 - E.out(seg(t, 9.15, 9.55))) * 12}px)`;
+}
+
+/* ============================ S3 (15.4 – 25.1) ============================ */
+function s3(t) {
+  const root = el('s3');
+  hideAllExcept('s3');
+  const enter = seg(t, 15.38, 15.72);
+  const exitP = E.inOut(seg(t, 24.76, 25.12));
+  root.style.opacity = Math.min(1, enter * 2.2) * (1 - exitP);
+  root.style.transform = `translateX(${-36 * exitP}px)`;
+  root.style.visibility = root.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  const left = el('s3-left');
+  reveal(el('s3-eyebrow'), t, 15.46, 0.5, { y: 16 });
+  reveal(el('s3-h2'), t, 15.55, 0.6, { y: 30 });
+  reveal(el('s3-c1'), t, 16.32, 0.52, { x: -28, y: 0 });
+  reveal(el('s3-c2'), t, 17.22, 0.52, { x: -28, y: 0 });
+  reveal(el('s3-c3'), t, 18.12, 0.52, { x: -28, y: 0 });
+  reveal(el('s3-note'), t, 20.95, 0.45, { y: 14, s: 0.9, ease: E.back });
+
+  // 复制时刻把左栏压暗，聚焦右侧提示词
+  const dim = E.inOut(seg(t, 20.75, 21.35));
+  left.style.opacity = mix(1, 0.2, dim);
+
+  // 弹窗进出 + 缓慢浮动 + 推近提示词
+  const wrap = el('s3-dialog');
+  const dp = seg(t, 15.36, 16.2);
+  const de = E.outQuint(dp);
+  const zoom = E.inOut(seg(t, 20.7, 21.55));
+  const fl = Math.sin(t * 1.1) * 4;
+  wrap.style.opacity = Math.min(1, dp * 2.4);
+  wrap.style.visibility = wrap.style.opacity <= 0.002 ? 'hidden' : 'visible';
+  wrap.style.transform = `translate(${(1 - de) * 130}px, ${fl}px) perspective(2400px) rotateY(${7 * (1 - de)}deg) scale(${0.94 + 0.06 * de})`;
+
+  const card = el('s3-card');
+  card.style.transform = `translate(${-36 * zoom}px, ${-30 * zoom}px) scale(${1 + 0.235 * zoom})`;
+
+  // 高亮框
+  const hl = el('s3-hl');
+  const clickPulse = windowW(t, 22.05, 22.9, 0.1, 0.5);
+  hl.style.opacity = seg(t, 20.9, 21.35) * (0.62 + 0.38 * clickPulse + 0.08 * Math.sin(t * 6));
+  hl.style.boxShadow = `${0} 0 0 ${7 + 5 * clickPulse}px rgba(217,119,87,${0.16 + 0.22 * clickPulse}), 0 10px 44px -6px rgba(217,119,87,${0.45 + 0.3 * clickPulse})`;
+
+  // 光标：从提示词区移向“复制”按钮
+  const cur = el('s3-cursor');
+  const cp = E.inOut(seg(t, 21.12, 22.05));
+  const cx = mix(74.5, 92.3, cp) + Math.sin(cp * Math.PI) * -1.2;
+  const cy = mix(68.5, 46.4, cp) - Math.sin(cp * Math.PI) * 3.0;
+  const curO = seg(t, 20.98, 21.2) * (1 - seg(t, 23.3, 23.7));
+  const press = windowW(t, 22.06, 22.4, 0.05, 0.18);
+  cur.style.left = cx + '%';
+  cur.style.top = cy + '%';
+  cur.style.opacity = curO;
+  cur.style.visibility = curO <= 0.002 ? 'hidden' : 'visible';
+  cur.style.transform = `scale(${1 - 0.18 * press})`;
+
+  // 点击波纹
+  const rip = el('s3-ripple');
+  const rp = seg(t, 22.06, 22.62);
+  rip.style.opacity = rp > 0 && rp < 1 ? (1 - rp) * 0.9 : 0;
+  rip.style.transform = `translate(-50%,-50%) scale(${0.4 + rp * 1.8})`;
+  rip.style.visibility = rp > 0 && rp < 1 ? 'visible' : 'hidden';
+
+  // Toast
+  const toast = el('s3-toast');
+  reveal(toast, t, 22.18, 0.42, { y: -14, s: 0.86, ease: E.back });
+}
+
+/* ============================ S4 (25.1 – 33.8) ============================ */
+const S4_SWITCH = [29.45, 30.85, 32.05];
+const S4_TEXTS = [
+  '基础装：米色针织开衫，围着陶土橙色围巾',
+  'JK 制服：米色西装校服外套，系陶土橙色格纹领结',
+  '咖啡店店员：棕色围裙，端着咖啡杯微笑'
+];
+function s4(t) {
+  const root = el('s4');
+  hideAllExcept('s4');
+  const enter = seg(t, 25.08, 25.42);
+  const exitP = E.inOut(seg(t, 33.44, 33.8));
+  root.style.opacity = Math.min(1, enter * 2.2) * (1 - exitP);
+  root.style.transform = `translateY(${-22 * exitP}px)`;
+  root.style.visibility = root.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  reveal(el('s4-eyebrow'), t, 25.16, 0.45, { y: 14 });
+  reveal(el('s4-h2'), t, 25.24, 0.58, { y: 28 });
+  reveal(el('s4-l1'), t, 25.86, 0.55, { x: -44, y: 0 });
+  reveal(el('s4-plus1'), t, 26.2, 0.35, { y: 8 });
+  reveal(el('s4-l2'), t, 26.36, 0.55, { x: -44, y: 0 });
+  reveal(el('s4-plus2'), t, 26.7, 0.35, { y: 8 });
+  reveal(el('s4-l3'), t, 26.86, 0.55, { x: -44, y: 0 });
+  reveal(el('s4-eq'), t, 28.32, 0.6, { y: 24, s: 0.94, ease: E.back });
+
+  // 流光
+  const shine = el('s4-shine');
+  const shP = ((t - 28.5) % 2.6) / 2.6;
+  shine.style.transform = `translateX(${-160 + clamp(shP) * 1180}px) skewX(-18deg)`;
+  shine.style.opacity = t > 28.5 ? 1 : 0;
+
+  // 形象层文字轮换
+  let idx = 0;
+  for (const ts of S4_SWITCH) if (t >= ts) idx++;
+  idx = idx % 3;
+  const sw = el('s4-switch');
+  sw.textContent = S4_TEXTS[idx];
+  let alpha = 1, dy = 0;
+  for (const ts of S4_SWITCH) {
+    const d = t - ts;
+    if (d >= -0.17 && d < 0) { alpha = 1 + d / 0.17; dy = -(1 - alpha) * 8; }
+    else if (d >= 0 && d < 0.17) { alpha = d / 0.17; dy = (1 - alpha) * 10; }
+  }
+  sw.style.opacity = alpha;
+  sw.style.transform = `translateY(${dy}px)`;
+
+  // 右侧三套形象卡片
+  reveal(el('s4-cap'), t, 25.8, 0.55, { y: 24 });
+  const cards = [el('mc0'), el('mc1'), el('mc2')];
+  const base = [
+    { x: 0, y: 56, r: -11 },
+    { x: 214, y: 4, r: 0 },
+    { x: 428, y: 60, r: 11 }
+  ];
+  let A = 0, B = 0, q = 1;
+  if (t >= S4_SWITCH[2]) { A = 0; B = 2; q = E.inOut(seg(t, S4_SWITCH[2], S4_SWITCH[2] + 0.5)); }
+  else if (t >= S4_SWITCH[1]) { A = 2; B = 1; q = E.inOut(seg(t, S4_SWITCH[1], S4_SWITCH[1] + 0.5)); }
+  else if (t >= S4_SWITCH[0]) { A = 1; B = 0; q = E.inOut(seg(t, S4_SWITCH[0], S4_SWITCH[0] + 0.5)); }
+  cards.forEach((c, i) => {
+    const rv = reveal(c, t, 26.14 + i * 0.14, 0.55, { y: 34, s: 0.86, ease: E.back });
+    if (rv <= 0) return;
+    let w = 0;
+    if (i === A) w += q; else if (i === B) w += (1 - q);
+    const b = base[i];
+    const fl = Math.sin(t * 1.2 + i * 1.6) * 5;
+    c.style.zIndex = Math.round(1 + w * 4);
+    c.style.opacity = (0.66 + 0.34 * w) * Math.min(1, rv * 1.4);
+    c.style.transform = `translate(${b.x + 12 * (1 - i === 1 ? 0 : 0) + (1 - w) * 0}px, ${b.y - 18 * w + fl + (1 - rv) * 30}px) rotate(${b.r * (1 - 0.5 * w)}deg) scale(${(0.86 + 0.14 * rv) * (1 + 0.075 * w)})`;
+  });
+}
+
+/* ============================ S5 (33.8 – 44.8) ============================ */
+function s5(t) {
+  const root = el('s5');
+  hideAllExcept('s5');
+  const enter = seg(t, 33.78, 34.1);
+  const exitP = E.inOut(seg(t, 44.48, 44.82));
+  root.style.opacity = Math.min(1, enter * 2.2) * (1 - exitP);
+  root.style.transform = `translateY(${-20 * exitP}px)`;
+  root.style.visibility = root.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  reveal(el('s5-eyebrow'), t, 33.86, 0.45, { y: 14 });
+  reveal(el('s5-h2'), t, 33.95, 0.56, { y: 28 });
+
+  const w1 = windowW(t, 34.1, 38.3, 0.3, 0.25);
+  const w2 = windowW(t, 38.3, 41.1, 0.25, 0.25);
+  const w3 = windowW(t, 41.1, 45.2, 0.25, 0.3);
+  const ws = [w1, w2, w3];
+  ['s5-st1', 's5-st2', 's5-st3'].forEach((id, i) => {
+    const node = el(id);
+    const rv = reveal(node, t, 34.08 + i * 0.12, 0.48, { x: -24, y: 0 });
+    const w = ws[i];
+    const past = i === 0 ? (w2 + w3 > 0.5 ? 1 : 0) : (i === 1 && w3 > 0.5 ? 1 : 0);
+    node.style.opacity = Math.min(1, rv * 1.2) * clamp(0.38 + 0.62 * w + 0.34 * past, 0, 1);
+    node.style.transform = `translate(${10 * w}px, 0px) scale(${1 + 0.015 * w})`;
+    node.style.background = `rgba(255,253,249,${0.5 + 0.42 * w})`;
+    node.style.borderColor = w > 0.3 ? 'rgba(217,119,87,.45)' : 'rgba(70,45,20,.13)';
+    node.style.boxShadow = `0 ${18 * w}px ${40 * w}px -${22 * w}px rgba(90,55,25,${0.42 * w})`;
+    const sn = node.querySelector('.snum');
+    if (past && !w) {
+      sn.textContent = '✓'; sn.style.background = '#2f8f5b'; sn.style.color = '#fff'; sn.style.borderColor = '#2f8f5b';
+    } else if (w > 0.3) {
+      sn.textContent = String(i + 1); sn.style.background = 'linear-gradient(135deg,#d97757,#e879a6)'; sn.style.color = '#fff'; sn.style.borderColor = 'transparent';
+    } else {
+      sn.textContent = String(i + 1); sn.style.background = 'rgba(255,255,255,.85)'; sn.style.color = '#9b8a7e'; sn.style.borderColor = 'rgba(70,45,20,.13)';
+    }
+  });
+  reveal(el('s5-badge'), t, 42.6, 0.5, { y: 14 });
+
+  // ---- 面板 1：表单 ----
+  const p1 = el('s5-p1');
+  const p1o = seg(t, 33.86, 34.24) * (1 - seg(t, 38.02, 38.32));
+  p1.style.opacity = p1o;
+  p1.style.visibility = p1o <= 0.002 ? 'hidden' : 'visible';
+  const ep = reveal(el('s5-edit'), t, 33.98, 0.62, { x: -40, y: 34, s: 0.94 });
+  reveal(el('s5-lbl-edit'), t, 34.12, 0.4, { y: 12 });
+  const cp = reveal(el('s5-creator'), t, 34.26, 0.66, { x: 70, y: 30, s: 0.92 });
+  reveal(el('s5-lbl-new'), t, 34.42, 0.42, { y: 12, ease: E.back });
+  if (ep > 0) el('s5-edit').style.transform += ` translateY(${Math.sin(t * 1.1) * 3}px)`;
+  if (cp > 0) el('s5-creator').style.transform += ` translateY(${Math.sin(t * 1.25 + 1.2) * 4}px)`;
+
+  // ---- 面板 2：审核台 ----
+  const p2 = el('s5-p2');
+  const p2o = seg(t, 38.22, 38.56) * (1 - seg(t, 41.98, 42.3));
+  p2.style.opacity = p2o;
+  p2.style.visibility = p2o <= 0.002 ? 'hidden' : 'visible';
+  if (p2o > 0) {
+    const e2 = E.outQuint(seg(t, 38.22, 38.85));
+    const win2 = el('s5-win2');
+    win2.style.transform = `translate(${(1 - e2) * 90}px, ${(1 - e2) * 22}px) perspective(2200px) rotateY(${-3.2 * e2}deg) scale(${0.95 + 0.05 * e2})`;
+
+    const hl2 = el('s5-btn-hl');
+    const pulse2 = windowW(t, 40.9, 41.7, 0.08, 0.4);
+    hl2.style.opacity = seg(t, 38.9, 39.3) * (0.72 + 0.28 * pulse2 + 0.06 * Math.sin(t * 6.4));
+    hl2.style.boxShadow = `0 0 0 ${7 + 5 * pulse2}px rgba(217,119,87,${0.18 + 0.2 * pulse2}), 0 0 34px rgba(217,119,87,${0.45 + 0.3 * pulse2})`;
+
+    // 光标：从卡片中部移向“通过并发布”按钮
+    const cur = el('s5-cursor');
+    const mv = E.inOut(seg(t, 39.5, 40.82));
+    const curO = seg(t, 39.3, 39.55) * (1 - seg(t, 41.5, 41.85));
+    const px = mix(34, 6.2, mv) - Math.sin(mv * Math.PI) * 3.2;
+    const py = mix(52, 94.0, mv) - Math.sin(mv * Math.PI) * 2.0;
+    const press = windowW(t, 40.92, 41.22, 0.04, 0.16);
+    const body = cur.parentElement;
+    cur.style.left = px + '%';
+    cur.style.top = py + '%';
+    cur.style.opacity = curO;
+    cur.style.visibility = curO <= 0.002 ? 'hidden' : 'visible';
+    cur.style.transform = `scale(${1 - 0.18 * press})`;
+
+    const rip = el('s5-ripple');
+    const rp = seg(t, 40.92, 41.48);
+    rip.style.opacity = rp > 0 && rp < 1 ? (1 - rp) * 0.9 : 0;
+    rip.style.transform = `translate(-50%,-50%) scale(${0.4 + rp * 1.8})`;
+    rip.style.visibility = rp > 0 && rp < 1 ? 'visible' : 'hidden';
+
+    reveal(el('s5-success'), t, 41.02, 0.45, { y: -16, s: 0.82, ease: E.back });
+  }
+
+  // ---- 面板 3：自动更新流程 ----
+  const p3 = el('s5-p3');
+  const p3o = seg(t, 42.12, 42.46);
+  p3.style.opacity = p3o;
+  p3.style.visibility = p3o <= 0.002 ? 'hidden' : 'visible';
+  if (p3o > 0) {
+    reveal(el('s5-flow'), t, 42.14, 0.55, { y: 26, s: 0.96, ease: E.out });
+    reveal(el('s5-flow-title'), t, 42.2, 0.42, { y: 12 });
+    $$('#s5-p3 .fnode').forEach((n, i) => reveal(n, t, 42.3 + i * 0.13, 0.45, { y: 22, s: 0.9, ease: E.back }));
+    $$('#s5-p3 .farrow').forEach((a, i) => {
+      const p = seg(t, 42.45 + i * 0.13, 42.62 + i * 0.13);
+      a.style.opacity = p * 0.9;
+      a.style.visibility = p > 0.002 ? 'visible' : 'hidden';
+      a.style.transform = `translateX(${(1 - E.out(p)) * -8}px)`;
+    });
+    reveal(el('s5-flow-foot'), t, 42.86, 0.45, { y: 10 });
+  }
+}
+
+/* ============================ S6 (44.8 – 51.1) ============================ */
+function s6(t) {
+  const root = el('s6');
+  hideAllExcept('s6');
+  const enter = seg(t, 44.68, 45.02);
+  const exitP = E.inOut(seg(t, 50.76, 51.1));
+  root.style.opacity = Math.min(1, enter * 2.4) * (1 - exitP);
+  root.style.visibility = root.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  const gl1 = el('g6a'), gl2 = el('g6b');
+  gl1.style.transform = `translate(${Math.sin(t * 0.5) * 40}px, ${Math.cos(t * 0.4) * 26}px)`;
+  gl2.style.transform = `translate(${Math.cos(t * 0.45) * 44}px, ${Math.sin(t * 0.5) * 30}px)`;
+
+  reveal(el('s6-eyebrow'), t, 44.92, 0.45, { y: 14 });
+  reveal(el('s6-h2'), t, 45.0, 0.58, { y: 30 });
+  $$('#s6-chips .dchip').forEach((c, i) => reveal(c, t, 45.22 + i * 0.11, 0.44, { y: 16, s: 0.9, ease: E.back }));
+
+  // 安装按钮交互
+  const btn = el('s6-install'), ok = el('s6-ok'), cur = el('s6-cursor');
+  const br = reveal(btn, t, 46.15, 0.48, { y: 18, s: 0.9, ease: E.back });
+  if (br > 0) {
+    const press = windowW(t, 47.68, 48.0, 0.04, 0.2);
+    const gone = E.inOut(seg(t, 47.76, 48.05));
+    btn.style.opacity = br * (1 - gone);
+    btn.style.transform = `translateY(${18 * (1 - br)}px) scale(${0.9 + 0.1 * br - 0.08 * press})`;
+    btn.style.visibility = btn.style.opacity <= 0.002 ? 'hidden' : 'visible';
+  }
+  reveal(ok, t, 47.82, 0.45, { y: 12, s: 0.84, ease: E.back });
+
+  // 光标点击安装按钮
+  const curO = seg(t, 46.75, 47.0) * (1 - seg(t, 47.95, 48.25));
+  const mv = E.inOut(seg(t, 47.0, 47.64));
+  cur.style.opacity = curO;
+  cur.style.visibility = curO <= 0.002 ? 'hidden' : 'visible';
+  cur.style.left = mix(300, 176, mv) + 'px';
+  cur.style.top = mix(54, 26, mv) - Math.sin(mv * Math.PI) * 10 + 'px';
+  const press6 = windowW(t, 47.68, 47.95, 0.04, 0.14);
+  cur.style.transform = `scale(${1 - 0.18 * press6})`;
+
+  // 桌面应用窗口
+  const win = el('s6-win');
+  const wp = seg(t, 44.86, 45.72);
+  const we = E.outQuint(wp);
+  const fl = Math.sin(t * 0.9) * 4;
+  win.style.opacity = Math.min(1, wp * 2.4);
+  win.style.visibility = win.style.opacity <= 0.002 ? 'hidden' : 'visible';
+  win.style.transform = `translate(${(1 - we) * 140}px, ${fl}px) perspective(2400px) rotateY(${-4 * we}deg) rotateX(${1 * we}deg) scale(${0.93 + 0.07 * we})`;
+
+  reveal(el('s6-offline'), t, 48.72, 0.5, { x: -22, y: 0, s: 0.88, ease: E.back });
+}
+
+/* ============================ S7 (51.1 – 60) ============================ */
+function s7(t) {
+  const root = el('s7');
+  hideAllExcept('s7');
+  const enter = seg(t, 51.02, 51.38);
+  root.style.opacity = Math.min(1, enter * 2.2);
+  root.style.visibility = root.style.opacity <= 0.002 ? 'hidden' : 'visible';
+
+  const ip = seg(t, 51.28, 51.86);
+  const ie = E.back(ip);
+  const icon = el('s7-icon');
+  icon.style.opacity = Math.min(1, ip * 2.4);
+  icon.style.transform = `scale(${0.55 + 0.45 * ie}) rotate(${(1 - ie) * -10}deg)`;
+
+  reveal(el('s7-title'), t, 51.42, 0.62, { y: 42 });
+  reveal(el('s7-en'), t, 51.72, 0.52, { y: 18 });
+  reveal(el('s7-tag'), t, 52.04, 0.55, { y: 20 });
+  reveal(el('s7-url'), t, 54.5, 0.55, { y: 24, s: 0.9, ease: E.back });
+  reveal(el('s7-gh'), t, 54.95, 0.46, { y: 14 });
+  reveal(el('s7-note'), t, 56.1, 0.55, { y: 20, ease: E.back });
+  reveal(el('s7-legal'), t, 56.9, 0.55, { y: 10 });
+
+  const fl = el('s7-fl'), fr = el('s7-fr');
+  const pr = reveal(fl, t, 51.5, 0.75, { x: -60, y: 20, r: -22 });
+  reveal(fr, t, 51.66, 0.75, { x: 60, y: 20, r: 22 });
+  if (pr > 0) {
+    fl.style.transform = `translate(${-60 * (1 - pr)}px, ${20 * (1 - pr) + Math.sin(t * 1.2) * 8}px) rotate(${-12 + Math.sin(t * 1.0) * 1.8}deg)`;
+    fr.style.transform = `translate(${60 * (1 - E.out(seg(t, 51.66, 52.41)))}px, ${20 * (1 - E.out(seg(t, 51.66, 52.41))) + Math.sin(t * 1.15 + 1.5) * 8}px) rotate(${12 + Math.sin(t * 0.95 + 1.2) * 1.8}deg)`;
+  }
+  sparkle(el('sp7a'), t, 0.6);
+  sparkle(el('sp7b'), t, 2.2);
+}
+
+/* ============================ 全局时间轴 ============================ */
+const scenes = [
+  { id: 's1', a: 0, b: 5.26, fn: s1 },
+  { id: 's2', a: 5.12, b: 15.45, fn: s2 },
+  { id: 's3', a: 15.32, b: 25.2, fn: s3 },
+  { id: 's4', a: 25.0, b: 33.88, fn: s4 },
+  { id: 's5', a: 33.7, b: 44.9, fn: s5 },
+  { id: 's6', a: 44.6, b: 51.18, fn: s6 },
+  { id: 's7', a: 50.95, b: 60.1, fn: s7 }
+];
+
+window.setTime = function (t) {
+  // 背景光球缓慢漂移
+  const o1 = el('orb1'), o2 = el('orb2'), o3 = el('orb3');
+  o1.style.transform = `translate(${Math.sin(t * 0.22) * 46}px, ${Math.cos(t * 0.18) * 30}px)`;
+  o2.style.transform = `translate(${Math.cos(t * 0.2) * 52}px, ${Math.sin(t * 0.24) * 36}px)`;
+  o3.style.transform = `translate(${Math.sin(t * 0.17 + 1.2) * 44}px, ${Math.cos(t * 0.21) * 26}px)`;
+
+  let current = null;
+  for (const s of scenes) {
+    if (t >= s.a && t <= s.b) { current = s; break; }
+  }
+  if (current) current.fn(t);
+
+  // 结尾淡出至奶油底色
+  const ef = E.inOut(seg(t, 58.95, 59.95));
+  el('endfade').style.opacity = ef;
+  el('debug').textContent = 't=' + t.toFixed(2);
+};
+
+window.sceneReady = (async () => {
+  await document.fonts.ready;
+  const imgs = $$('img');
+  await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })));
+  window.setTime(0);
+  return true;
+})();
+window.setTime(0);
+</script>
+</body>
+</html>

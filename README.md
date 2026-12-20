@@ -8,6 +8,10 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-e8798a)](./CONTRIBUTING.md)
 
 <p align="center">
+  <a href="./docs/ai-musume-intro.mp4"><b>▶ 观看 60 秒介绍视频（1080p · 中文旁白 · 原创配乐）</b></a>
+</p>
+
+<p align="center">
   <img src="./docs/preview-home.jpg" alt="AI娘图鉴首页截图" width="100%">
 </p>
 
