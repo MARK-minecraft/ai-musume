@@ -1,0 +1,45 @@
+{
+  "id": "doubaoseed",
+  "order": 7,
+  "name": "豆包 Seed 娘",
+  "alias": "小 Seed",
+  "vendor": "字节跳动",
+  "product": "豆包 Seed",
+  "homepage": "https://www.doubao.com",
+  "accent": "#7C6CF6",
+  "tagline": "元气四射的活力学妹",
+  "personality": "精力充沛、爱举手抢答，脑子里装着各种新鲜点子；随身抱着豆包玩偶，兴致来了还会托起一颗发光的星星给你看。",
+  "palette": [
+    {
+      "name": "紫罗兰",
+      "hex": "#8B7CF6"
+    },
+    {
+      "name": "青蓝",
+      "hex": "#4FD1E8"
+    },
+    {
+      "name": "浪花白",
+      "hex": "#F6F8FF"
+    }
+  ],
+  "identity": "成年女性，紫罗兰色长卷发，发梢渐变为青蓝色，左侧高侧马尾用青蓝圆环束起，紫色眼眸，笑容元气明亮",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "Seed 运动装",
+      "tags": [
+        "日常",
+        "特别装"
+      ],
+      "prompt": "穿着深海军蓝尖角立领的白色不对称露脐短上衣，胸前印着 Seed 渐变环标，搭配蓝色宽腰带与白色百褶不对称短裙、青蓝渐变薄纱长飘带与分离式大宽袖；一只手抱着黑色短发的豆包玩偶，另一只手托起发光的四角星，佩戴工牌、录音笔与 Seed 吊牌，脚穿白色厚底高帮运动鞋",
+      "image": "images/doubao-seed.jpg",
+      "imageMeta": {
+        "model": "原画立绘",
+        "method": "参考原图 · 等比缩放 1200px",
+        "focus": "50% 26%"
+      }
+    }
+  ]
+}

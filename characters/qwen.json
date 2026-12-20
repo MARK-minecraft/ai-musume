@@ -1,0 +1,45 @@
+{
+  "id": "qwen",
+  "order": 8,
+  "name": "千问娘",
+  "alias": "通义",
+  "vendor": "阿里巴巴",
+  "product": "通义千问",
+  "homepage": "https://tongyi.aliyun.com",
+  "accent": "#6C72F5",
+  "tagline": "温婉博学的国风才女",
+  "personality": "说话温润有礼，喜欢把复杂的问题讲成一个小故事；爱穿一袭青紫国风长裙，摇着折扇慢慢想，遇到好问题眼睛会亮起来。",
+  "palette": [
+    {
+      "name": "紫藤蓝",
+      "hex": "#7B7FF2"
+    },
+    {
+      "name": "月白",
+      "hex": "#F5F6FF"
+    },
+    {
+      "name": "靛蓝",
+      "hex": "#2F3273"
+    }
+  ],
+  "identity": "成年女性，淡蓝紫色长卷发，紫色眼眸，左侧垂着一条粗长侧辫，发间戴一顶深蓝紫金边小帽，气质温婉典雅",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "国风礼服",
+      "tags": [
+        "礼服",
+        "特别装"
+      ],
+      "prompt": "穿着白色立领盘扣内裙与紫蓝多层长裙，外披一件绣着金色回纹与花卉纹样的深靛紫大氅，胸前悬蓝宝石坠，腰间系金色流苏腰链；右手轻摇一把蓝白折扇，左手提一只绣着三瓣花纹的小巧布包，脚穿深蓝绣花鞋",
+      "image": "images/qwen-default.jpg",
+      "imageMeta": {
+        "model": "原画立绘",
+        "method": "参考原图 · 等比缩放 1200px",
+        "focus": "50% 26%"
+      }
+    }
+  ]
+}

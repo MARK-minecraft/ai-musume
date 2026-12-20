@@ -1,0 +1,74 @@
+{
+  "id": "glm",
+  "order": 11,
+  "name": "GLM 娘",
+  "alias": "小狐",
+  "vendor": "智谱",
+  "product": "GLM",
+  "homepage": "https://www.zhipuai.cn",
+  "accent": "#3E63C8",
+  "tagline": "安静神秘的黑白狐耳少女",
+  "personality": "话不多，喜欢把答案先写进书里再慢慢递给你；有点夜行性，夜里思路最清晰，对代码和谜题格外着迷。",
+  "palette": [
+    {
+      "name": "墨黑",
+      "hex": "#17171B"
+    },
+    {
+      "name": "霜白",
+      "hex": "#F4F6FA"
+    },
+    {
+      "name": "湛蓝",
+      "hex": "#3E63C8"
+    }
+  ],
+  "identity": "成年女性，黑色及膝超长直发，蓝灰色眼眸，头顶一对黑毛白内耳的阔耳狐耳朵，身后蓬松的黑色大狐尾尾尖银白，身着黑白哥特洛丽塔裙装",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": [
+        "日常"
+      ],
+      "prompt": "白色泡泡袖荷叶边衬衫搭配黑白多层哥特洛丽塔长裙，黑色马甲胸衣与银链腰饰，头戴黑色眼罩形蕾丝头饰，Z 徽记牌与银铃流苏垂在发侧，怀抱一本黑底白 Z 封面的旧书，脚穿白色系带高跟短靴",
+      "image": "images/glm-default.jpg",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "全身立绘 · 675×1200",
+        "focus": "50% 14%"
+      }
+    },
+    {
+      "id": "release",
+      "name": "GLM 5.3 发布贺图",
+      "tags": [
+        "特别装",
+        "贺图"
+      ],
+      "prompt": "站在欧式城市的石砌露台上，双手端着一柄黑色狙击步枪，枪身刻着“GLM 5.3 发布”，身后是蓝天下的尖塔与圆顶建筑，黑色长发与蓬松狐尾随风扬起，酷感十足",
+      "image": "images/glm-release.jpg",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "横版贺图 · 1200×675",
+        "focus": "33% 50%"
+      }
+    },
+    {
+      "id": "library",
+      "name": "图书馆限定",
+      "tags": [
+        "特别装",
+        "日常"
+      ],
+      "prompt": "站在洒满暖光的旧书店书架间，食指轻抵唇边做出“嘘”的手势，黑白哥特洛丽塔裙装配 Z 徽记腰带，蓬松的黑白大狐尾在身侧轻轻扬起，暖色调室内光影",
+      "image": "images/glm-library.jpg",
+      "imageMeta": {
+        "model": "AI 绘图",
+        "method": "横版场景 · 1200×675",
+        "focus": "66% 50%"
+      }
+    }
+  ]
+}

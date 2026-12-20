@@ -213,7 +213,7 @@ function renderChips() {
 function cardHTML({ c, v }) {
   const fav = favs.has(v.key);
   const media = v.image
-    ? `<img src="./${esc(v.image)}" alt="${esc(c.name)} ${esc(v.name)}" loading="lazy" decoding="async">`
+    ? `<img src="./${esc(v.image)}" alt="${esc(c.name)} ${esc(v.name)}" loading="lazy" decoding="async" style="object-position:${esc(v.imageMeta?.focus || '50% 50%')}">`
     : `<div class="ph-glyph">${esc(glyph(c))}</div><span class="ph-note">立绘待生成</span>`;
   return `<article class="card" data-key="${esc(v.key)}">
     <button class="card-hit" type="button" aria-label="查看 ${esc(c.name)} ${esc(v.name)}">
@@ -283,7 +283,7 @@ function findItem(key) {
 }
 
 function keyFromHash() {
-  const m = location.hash.match(/^#\/([a-z0-9]+)\/([a-z0-9-]+)$/i);
+  const m = location.hash.match(/^#\/([a-z0-9-]+)\/([a-z0-9-]+)$/i);
   if (!m) return null;
   const key = `${m[1]}-${m[2]}`;
   return items.some(x => x.v.key === key) ? key : null;
@@ -298,7 +298,7 @@ function openDetail(key, { push = true } = {}) {
   const fav = favs.has(v.key);
   const stylePrompt = manifest.styles?.[c.style]?.prompt ?? '';
   const media = v.image
-    ? `<img src="./${esc(v.image)}" alt="${esc(c.name)} ${esc(v.name)}">`
+    ? `<img src="./${esc(v.image)}" alt="${esc(c.name)} ${esc(v.name)}" style="object-position:${esc(v.imageMeta?.focus || '50% 50%')}">`
     : `<div class="placeholder"><div class="ph-glyph">${esc(glyph(c))}</div><span class="ph-note">立绘待生成</span></div>`;
 
   detailBody.innerHTML = `

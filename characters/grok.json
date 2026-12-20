@@ -1,0 +1,45 @@
+{
+  "id": "grok",
+  "order": 9,
+  "name": "Grok 娘",
+  "alias": "格萝",
+  "vendor": "xAI",
+  "product": "Grok",
+  "homepage": "https://x.ai",
+  "accent": "#B08A4A",
+  "tagline": "叛逆锋利的小恶魔千金",
+  "personality": "嘴硬心软，爱用反问句拆穿客套话，吐槽一针见血；看似危险，其实会在你熬夜时默默递来一杯热可可。",
+  "palette": [
+    {
+      "name": "曜石黑",
+      "hex": "#1B1A1F"
+    },
+    {
+      "name": "古金",
+      "hex": "#C9A45C"
+    },
+    {
+      "name": "酒红",
+      "hex": "#7E2238"
+    }
+  ],
+  "identity": "成年女性，浅香槟金色超长发，左右高双马尾长过膝盖，蓝宝石色竖瞳，尖精灵耳与小尖牙，头戴黑色尖刺小冠与金色新月环饰",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "血月战斧",
+      "tags": [
+        "特别装",
+        "战斗"
+      ],
+      "prompt": "穿着黑色露肩哥特礼服长裙，酒红色内衬与尖角立领，腰封与裙摆缀着金色藤蔓刺绣和圆环徽记，黑色蕾丝长手套与高跟短靴；单手握着一柄巨大的黑金 X 形战斧，身后黑色蝙蝠翼形缎带轻轻扬起",
+      "image": "images/grok-default.jpg",
+      "imageMeta": {
+        "model": "原画立绘",
+        "method": "参考原图 · 等比缩放 1200px",
+        "focus": "50% 18%"
+      }
+    }
+  ]
+}
