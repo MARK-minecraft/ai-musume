@@ -4,8 +4,8 @@ import {
   normalizeTags, validateChanges, buildSubmission, buildIssueTitle, buildIssueBody, buildIssueUrl,
   parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit,
   validateNewCharacter, buildNewCharacterSubmission, buildNewCharacterIssueTitle, newCharacterToFile, diffNewCharacter
-} from './review-core.js?v=1.5.3';
-import { vendorIconHTML } from './vendor-icons.js?v=1.5.3';
+} from './review-core.js?v=1.5.4';
+import { vendorIconHTML } from './vendor-icons.js?v=1.5.4';
 
 const REPO = 'MARK-minecraft/ai-musume';
 const REPO_URL = `https://github.com/${REPO}`;
