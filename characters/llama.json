@@ -1,0 +1,44 @@
+{
+  "id": "llama",
+  "order": 15,
+  "name": "Llama 娘",
+  "alias": "羊驼娘",
+  "vendor": "Meta",
+  "product": "Llama",
+  "homepage": "https://www.llama.com",
+  "accent": "#5B7CFA",
+  "tagline": "困倦软糯的白色羊驼少女",
+  "personality": "总是一副没睡醒的样子，说话慢悠悠，喜欢裹着宽大的白色卫衣窝在沙发上；对开源社区格外热心，脚上的羊驼玩偶拖鞋是她的宝贝。",
+  "palette": [
+    {
+      "name": "雾白",
+      "hex": "#F4F1EA"
+    },
+    {
+      "name": "雾蓝",
+      "hex": "#5B7CFA"
+    },
+    {
+      "name": "浅驼",
+      "hex": "#E4D3BE"
+    }
+  ],
+  "identity": "成年女性，象牙白色蓬松长卷发，淡蓝色眼睛，头顶一对毛茸茸的白色羊驼耳，总是一副困倦的表情",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": [
+        "日常"
+      ],
+      "prompt": "穿着宽大的白色连帽卫衣，帽绳系成蓝色无限符号，下搭白色多层长裙，裙摆印着羊驼暗纹，腰间垂着蓝色 ∞ 挂饰，脚穿白色毛绒羊驼玩偶拖鞋，一手揉着眼睛，睡眼惺忪",
+      "image": "images/llama-default.webp",
+      "imageMeta": {
+        "model": "同人立绘",
+        "method": "原图收录 · 640×1147",
+        "focus": "50% 24%"
+      }
+    }
+  ]
+}

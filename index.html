@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./assets/styles.css?v=1.5.2">
+  <link rel="stylesheet" href="./assets/styles.css?v=1.5.3">
 </head>
 <body>
   <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -152,15 +152,22 @@
           <label>角色 ID（小写字母 / 数字 / 连字符）<input name="id" maxlength="20" placeholder="例如 qwen" required></label>
           <label>名称 <input name="name" maxlength="30" placeholder="例如 Qwen 娘" required></label>
           <label>别名 <input name="alias" maxlength="20" placeholder="例如 小千"></label>
-          <label>厂商 <input name="vendor" maxlength="30" list="vendor-datalist" placeholder="例如 阿里巴巴" required></label>
+          <label>厂商
+            <span class="vendor-select-row">
+              <span class="vendor-preview" id="vendor-preview" aria-hidden="true"></span>
+              <select name="vendor_pick" required></select>
+            </span>
+          </label>
+          <label id="vendor-new-wrap" hidden>新建厂商名称
+            <input name="vendor_new" maxlength="30" placeholder="例如 Perplexity / 百度 / Mistral AI" autocomplete="off">
+          </label>
           <label>产品 <input name="product" maxlength="30" placeholder="例如 通义千问"></label>
           <label>主页（可选） <input name="homepage" maxlength="200" placeholder="https://…"></label>
-          <label>一句话印象 <input name="tagline" maxlength="60" required></label>
+          <label class="full">一句话印象 <input name="tagline" maxlength="60" placeholder="例如 提灯引路的青绿法师" required></label>
           <label>画风 <select name="style" required></select></label>
           <label class="full">性格设定 <textarea name="personality" rows="2" maxlength="300"></textarea></label>
           <label class="full">身份锚点（外貌，不随服装变化） <textarea name="identity" rows="2" maxlength="200" required></textarea></label>
         </div>
-        <datalist id="vendor-datalist"></datalist>
       </fieldset>
 
       <fieldset>
@@ -207,6 +214,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="text-align:center;padding:2rem">请启用 JavaScript 以浏览图鉴。</p></noscript>
-  <script type="module" src="./assets/app.js?v=1.5.2"></script>
+  <script type="module" src="./assets/app.js?v=1.5.3"></script>
 </body>
 </html>

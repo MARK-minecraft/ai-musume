@@ -1,0 +1,48 @@
+{
+  "id": "perplexity",
+  "order": 12,
+  "name": "Perplexity 娘",
+  "alias": "困惑娘",
+  "vendor": "Perplexity",
+  "product": "Perplexity",
+  "homepage": "https://www.perplexity.ai",
+  "accent": "#1F7A8C",
+  "tagline": "提灯引路的青绿法师",
+  "personality": "好奇心旺盛的答案搜索者，随身带着指南针与提灯，总能在海量信息里找到方向；说话简洁利落，喜欢在回答末尾认真列出参考来源。",
+  "palette": [
+    {
+      "name": "松石青",
+      "hex": "#1F7A8C"
+    },
+    {
+      "name": "墨绿",
+      "hex": "#0F3B45"
+    },
+    {
+      "name": "米白",
+      "hex": "#F2EFE6"
+    },
+    {
+      "name": "黄铜",
+      "hex": "#B08A4A"
+    }
+  ],
+  "identity": "成年女性，墨绿色长直发，青绿色眼睛，戴细框眼镜，头顶佩戴带字母 P 装饰的头戴式耳机，气质沉静知性",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": [
+        "日常"
+      ],
+      "prompt": "身穿青绿色与米白相间的法师长袍，宽袖外袍下露出米白衬衫与长裙，腰间系棕色皮带，挂着指南针、小皮包与厚书，一手提着黄铜提灯，另一手举起青绿色星形法杖，脚穿黑色长靴",
+      "image": "images/perplexity-default.webp",
+      "imageMeta": {
+        "model": "同人立绘",
+        "method": "原图收录 · 640×1147",
+        "focus": "50% 24%"
+      }
+    }
+  ]
+}

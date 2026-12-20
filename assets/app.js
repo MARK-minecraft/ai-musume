@@ -4,7 +4,8 @@ import {
   normalizeTags, validateChanges, buildSubmission, buildIssueTitle, buildIssueBody, buildIssueUrl,
   parseIssueBody, diffSubmission, applySubmission, utf8ToBase64, base64ToUtf8, characterLimit,
   validateNewCharacter, buildNewCharacterSubmission, buildNewCharacterIssueTitle, newCharacterToFile, diffNewCharacter
-} from './review-core.js?v=1.5.1';
+} from './review-core.js?v=1.5.3';
+import { vendorIconHTML } from './vendor-icons.js?v=1.5.3';
 
 const REPO = 'MARK-minecraft/ai-musume';
 const REPO_URL = `https://github.com/${REPO}`;
@@ -283,7 +284,7 @@ function renderChips() {
   }
   vendorBox.innerHTML = [
     `<button class="chip" type="button" data-vendor="${ALL}" aria-pressed="${state.vendor === ALL}">${ALL}</button>`,
-    ...vendors.map(x => `<button class="chip" type="button" data-vendor="${esc(x.name)}" aria-pressed="${state.vendor === x.name}"><span class="dot" style="background:${esc(x.accent)}"></span>${esc(x.name)}</button>`)
+    ...vendors.map(x => `<button class="chip" type="button" data-vendor="${esc(x.name)}" aria-pressed="${state.vendor === x.name}">${vendorIconHTML(x.name, x.accent)}${esc(x.name)}</button>`)
   ].join('');
 
   const kindBox = $('#kind-chips');
@@ -401,7 +402,7 @@ function openDetail(key, { push = true } = {}) {
     </div>
     <div class="detail-info">
       <div class="pill-row">
-        <span class="pill">${esc(c.vendor)}</span>
+        <span class="pill">${vendorIconHTML(c.vendor, c.accent)}${esc(c.vendor)}</span>
         ${c.product ? `<span class="pill plain">${esc(c.product)}</span>` : ''}
         <span class="pill plain">${esc(v.name)}</span>
         ${v.tags.map(t => `<span class="pill plain">#${esc(t)}</span>`).join('')}
@@ -597,6 +598,20 @@ async function adminSaveDirect() {
 
 /* ------------------------------ 新增角色 ------------------------------ */
 
+function syncVendorNew() {
+  const f = creatorForm.elements;
+  if (!f.vendor_pick) return;
+  const isNew = f.vendor_pick.value === '__new__';
+  const wrap = $('#vendor-new-wrap');
+  if (wrap) wrap.hidden = !isNew;
+  if (f.vendor_new) f.vendor_new.required = isNew;
+  const preview = $('#vendor-preview');
+  if (preview) {
+    const vendor = isNew ? f.vendor_new.value.trim() : f.vendor_pick.value;
+    preview.innerHTML = vendorIconHTML(vendor, f.accent?.value || '#D97757');
+  }
+}
+
 function fillCreatorOptions() {
   const sel = creatorForm.elements.style;
   const cur = sel.value;
@@ -604,8 +619,14 @@ function fillCreatorOptions() {
     .map(([id, s]) => `<option value="${esc(id)}">${esc(s.name)}</option>`)
     .join('');
   if (cur && manifest.styles[cur]) sel.value = cur;
+
+  const vsel = creatorForm.elements.vendor_pick;
   const vendors = [...new Set(manifest.characters.map(c => c.vendor).filter(Boolean))];
-  $('#vendor-datalist').innerHTML = vendors.map(v => `<option value="${esc(v)}"></option>`).join('');
+  const prev = vsel.value;
+  vsel.innerHTML = vendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')
+    + '<option value="__new__">＋ 新建厂商…</option>';
+  vsel.value = vendors.includes(prev) ? prev : (vendors[0] || '__new__');
+  syncVendorNew();
 }
 
 function openCreator() {
@@ -636,11 +657,12 @@ function openCreator() {
 function collectNewPayload() {
   const f = creatorForm.elements;
   const val = n => f[n].value.trim();
+  const vendor = f.vendor_pick.value === '__new__' ? val('vendor_new') : f.vendor_pick.value;
   const character = {
     id: val('id').toLowerCase(),
     name: val('name'),
     alias: val('alias'),
-    vendor: val('vendor'),
+    vendor,
     product: val('product'),
     homepage: val('homepage'),
     accent: f.accent.value.toLowerCase(),
@@ -1270,6 +1292,9 @@ function bindEvents() {
   $('#creator-cancel').addEventListener('click', () => creatorDlg.close());
   $('#creator-direct').addEventListener('click', adminCreateDirect);
   $('#creator-copy').addEventListener('click', copyCreatorPayload);
+  creatorForm.elements.vendor_pick.addEventListener('change', syncVendorNew);
+  creatorForm.elements.vendor_new.addEventListener('input', syncVendorNew);
+  creatorForm.elements.accent.addEventListener('input', syncVendorNew);
   creatorForm.addEventListener('submit', e => {
     e.preventDefault();
     submitCreatorIssue();

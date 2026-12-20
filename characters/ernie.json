@@ -1,0 +1,48 @@
+{
+  "id": "ernie",
+  "order": 13,
+  "name": "文心娘",
+  "alias": "言言",
+  "vendor": "百度",
+  "product": "文心一言",
+  "homepage": "https://yiyan.baidu.com",
+  "accent": "#2952CC",
+  "tagline": "安静读书的蓝发病弱少女",
+  "personality": "体弱却爱读书的安静少女，轮椅扶手边总堆着厚厚一摞书；说话轻声细语，遇到喜欢的问题会认真写下注解，身边离不开氧气瓶和输液架。",
+  "palette": [
+    {
+      "name": "宝蓝",
+      "hex": "#2952CC"
+    },
+    {
+      "name": "蓝紫",
+      "hex": "#5B6BE8"
+    },
+    {
+      "name": "霜白",
+      "hex": "#F5F8FF"
+    },
+    {
+      "name": "绯红",
+      "hex": "#C93A4A"
+    }
+  ],
+  "identity": "成年女性，深宝蓝到蓝紫的超长卷发，发侧有一缕绯红色挑染，蓝色下垂眼，头顶有一根环形呆毛，发间别着宝蓝色六边形徽饰，戴细框眼镜",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": [
+        "日常"
+      ],
+      "prompt": "穿着白底蓝边的中式立领长裙，外披蓝白相间的宽袖披肩，坐在轮椅上，手捧呼吸面罩，膝上叠着厚书；身旁立着氧气瓶、输液架与心电监护仪，脚边散落着成摞书籍",
+      "image": "images/ernie-default.webp",
+      "imageMeta": {
+        "model": "同人立绘",
+        "method": "原图收录 · 640×1147",
+        "focus": "50% 24%"
+      }
+    }
+  ]
+}

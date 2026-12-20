@@ -1,0 +1,48 @@
+{
+  "id": "mistral",
+  "order": 14,
+  "name": "Mistral 娘",
+  "alias": "法棍猫猫",
+  "vendor": "Mistral AI",
+  "product": "Mistral / Le Chat",
+  "homepage": "https://mistral.ai",
+  "accent": "#E0622E",
+  "tagline": "火枪手打扮的橘发猫娘",
+  "personality": "来自法兰西的热情猫娘，优雅又爱炫耀，走到哪儿都带着一根法棍；对开源模型如数家珍，被叫做“法棍猫猫”时会得意地翘起尾巴。",
+  "palette": [
+    {
+      "name": "蜜金橙",
+      "hex": "#F0A33C"
+    },
+    {
+      "name": "深红",
+      "hex": "#B8292F"
+    },
+    {
+      "name": "象牙白",
+      "hex": "#FFF6E9"
+    },
+    {
+      "name": "法棍金",
+      "hex": "#D99A4E"
+    }
+  ],
+  "identity": "成年女性，蜜金色长卷发，发梢渐变为珊瑚红，琥珀金眼睛，头顶一对橘金色猫耳，身后一条末端深红的长猫尾",
+  "style": "anime-clean",
+  "variants": [
+    {
+      "id": "default",
+      "name": "基础装",
+      "tags": [
+        "日常"
+      ],
+      "prompt": "头戴酒红色宽檐火枪手帽，帽上插着白色羽毛，身穿象牙白与深红相间的火枪手礼服长裙，领口系红色蝴蝶结，腰间挂着金色钥匙，一手举着长剑形状的法棍面包，脚穿白色长袜与酒红高跟短靴",
+      "image": "images/mistral-default.webp",
+      "imageMeta": {
+        "model": "同人立绘",
+        "method": "原图收录 · 640×1147",
+        "focus": "50% 24%"
+      }
+    }
+  ]
+}
