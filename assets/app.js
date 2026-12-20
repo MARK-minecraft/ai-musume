@@ -147,6 +147,8 @@ function initTheme() {
 
 function rebuildItems() {
   items = manifest.characters.flatMap(c => c.variants.map(v => ({ c, v })));
+  // 有立绘的形象优先展示，其余占位卡片排在后面（sort 稳定，同组内保持原顺序）
+  items.sort((a, b) => Number(Boolean(b.v.image)) - Number(Boolean(a.v.image)));
 }
 
 function filteredItems() {
